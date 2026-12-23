@@ -136,7 +136,7 @@ const SECTORS = (Object.keys(SECTOR_SEARCHES) as Sector[]).filter((sector) =>
 
 export default function Page() {
   return (
-    <SiteShell headerVariant="one" footerVariant="cta">
+    <SiteShell headerVariant="one">
       {/* Hero Section Start */}
       <section className="hero-section-2 hero-2 bg-cover">
         <div className="hero-1-bg-stack" aria-hidden="true">

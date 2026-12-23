@@ -15,7 +15,7 @@ const PLAN_DELAYS = ['.3s', '.5s', '.7s'];
 
 export default function Page() {
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       <PageBanner title="How We Work" current="How We Work" />
 
       {/* Work Process Section Start */}

@@ -1,12 +1,5 @@
 /* Just Advertise additions on top of the template stylesheet. */
 
-/* Client logos are white-on-transparent 2:1 tiles. */
-.ja-brand-slider .brand-img-1 img {
-  max-height: 80px;
-  width: auto;
-  object-fit: contain;
-}
-
 .ja-client-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -65,22 +58,6 @@
   font-family: "Geeza Pro", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
 }
 
-/* Footer: WhatsApp link where the template had a newsletter form. */
-.ja-footer-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 28px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgb(89, 89, 89);
-  color: #fff;
-  font-size: 16px;
-}
-
-.ja-footer-cta:hover {
-  color: var(--theme-color1);
-  border-color: var(--theme-color1);
-}
 
 /* About: "Industries we work with" (the template's award-block-two list). */
 .ja-industry-image img {
@@ -273,4 +250,372 @@
 /* Inner-page banner sits on a work visual, so the overlay is heavier. */
 .page-title:before {
   background: linear-gradient(179deg, rgba(15, 10, 25, 0.86) 15%, rgba(66, 32, 111, 0.8) 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer                                                              */
+/* ------------------------------------------------------------------ */
+.ja-footer {
+  --ja-yellow: #f7d94c;
+  --ja-muted: rgba(255, 255, 255, 0.5);
+  position: relative;
+  padding: 110px 0 60px;
+  background: #0e0e0e;
+  color: #fff;
+}
+
+.ja-footer a {
+  color: inherit;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.ja-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ja-footer__logo {
+  display: inline-block;
+  margin-bottom: 56px;
+}
+
+.ja-footer__logo img {
+  width: 150px;
+  height: auto;
+}
+
+.ja-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.ja-footer__heading {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ja-footer__col li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 7px;
+  color: var(--ja-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ja-footer__col li a {
+  overflow-wrap: anywhere;
+}
+
+.ja-footer__col li a:hover {
+  color: #fff;
+}
+
+.ja-copy {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ja-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.ja-copy:hover,
+.ja-copy:focus-visible {
+  color: var(--ja-yellow);
+}
+
+.ja-copy__status {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+  color: var(--ja-yellow);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ja-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.ja-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ja-footer__socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 10px;
+  background: #222;
+  color: #fff;
+  font-size: 20px;
+}
+
+.ja-footer__socials a:hover {
+  background: var(--ja-yellow);
+  color: #0e0e0e;
+}
+
+.ja-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+}
+
+.ja-footer__top:hover {
+  color: var(--ja-yellow);
+}
+
+.ja-footer__based {
+  margin-top: 90px;
+}
+
+.ja-footer__based span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.ja-footer__based p {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.ja-footer__note {
+  margin: 80px 0 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ja-muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.ja-footer__note a {
+  color: #fff;
+  font-weight: 500;
+}
+
+.ja-footer__note a:hover {
+  color: var(--ja-yellow);
+}
+
+.ja-footer__legal {
+  margin-top: 56px;
+}
+
+.ja-footer__legal p {
+  margin: 0 0 26px;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.ja-footer__legal p span {
+  display: block;
+}
+
+.ja-footer__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ja-footer__cta i {
+  font-size: 14px;
+  transform: rotate(45deg);
+}
+
+.ja-footer__cta span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ja-footer__cta:hover {
+  color: var(--ja-yellow);
+}
+
+.ja-footer__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 56px;
+  margin-top: 28px !important;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.ja-footer__secondary a:hover {
+  color: var(--ja-yellow);
+}
+
+/* Brand mark at full size: a yellow tile beside the logo. */
+.ja-footer__mark {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: stretch;
+  margin-top: 64px;
+}
+
+.ja-footer__mark-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(18px, 2.6vw, 40px);
+  border-radius: clamp(20px, 3vw, 44px);
+  background: var(--ja-yellow);
+  color: #151515;
+}
+
+.ja-footer__mark-tile p {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(20px, 3.1vw, 46px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ja-footer__mark-tile span {
+  font-family: Consolas, Menlo, "Courier New", monospace;
+  font-size: clamp(11px, 1.1vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ja-footer__mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .ja-footer {
+    padding: 72px 0 40px;
+  }
+
+  .ja-footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ja-footer__cols > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ja-footer__based,
+  .ja-footer__note {
+    margin-top: 56px;
+  }
+
+  .ja-footer__secondary {
+    gap: 10px 28px;
+    font-size: 17px;
+  }
+
+  .ja-footer__mark {
+    grid-template-columns: 1fr;
+  }
+
+  .ja-footer__mark-tile {
+    min-height: 180px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Client logo wall                                                    */
+/* ------------------------------------------------------------------ */
+.ja-wall__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  margin-bottom: 48px;
+}
+
+.ja-wall__aside {
+  max-width: 420px;
+}
+
+.ja-wall__aside p {
+  margin: 0 0 22px;
+}
+
+.ja-wall__grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color2-rgba);
+  border-left: 1px solid var(--border-color2-rgba);
+  list-style: none;
+}
+
+.ja-wall__grid li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 12% 14%;
+  border-right: 1px solid var(--border-color2-rgba);
+  border-bottom: 1px solid var(--border-color2-rgba);
+  list-style: none;
+  transition: background-color 0.3s ease;
+}
+
+.ja-wall__grid li:hover {
+  background: rgba(var(--theme-color1-rgb), 0.16);
+}
+
+.ja-wall__grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.78;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ja-wall__grid li:hover img {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+@media (max-width: 991px) {
+  .ja-wall__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .ja-wall__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

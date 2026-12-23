@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import ContactForm from '@/components/ContactForm';
 import ServiceCards from '@/components/sections/ServiceCards';
-import BrandSlider from '@/components/sections/BrandSlider';
+import ClientWall from '@/components/sections/ClientWall';
 import FaqColumns from '@/components/sections/FaqColumns';
 import InsightCards from '@/components/sections/InsightCards';
 import TeamCards from '@/components/sections/TeamCards';
@@ -24,7 +24,7 @@ const MARQUEE_REPEAT = [0, 1, 2, 3, 4];
 
 export default function Page() {
   return (
-    <SiteShell headerVariant="one" footerVariant="newsletter">
+    <SiteShell headerVariant="one">
       {/* Hero Section Start */}
       <section className="hero-section hero-1 bg-cover">
         <div className="hero-1-bg-stack" aria-hidden="true">
@@ -649,8 +649,8 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Brand Section Start */}
-      <BrandSlider />
+      {/* Client logo wall */}
+      <ClientWall />
 
       {/* Clients by industry (the template's award layout) */}
       <section className="award-section section-padding">

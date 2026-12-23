@@ -23,7 +23,7 @@ const SECTORS: Client['sector'][] = [
 
 export default function Page() {
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       {/* Start main-content */}
       <PageBanner title="Our Clients" current="Clients" />
       {/* end main-content */}

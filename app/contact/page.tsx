@@ -19,7 +19,7 @@ function SparkIcon() {
 
 export default function Page() {
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       {/* Start main-content */}
       <PageBanner title="Contact Us" current="Contact" />
       {/* end main-content */}

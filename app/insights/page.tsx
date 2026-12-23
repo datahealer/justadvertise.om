@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       <PageBanner title="Insights" current="Insights" />
 
       {/* Blog Section */}

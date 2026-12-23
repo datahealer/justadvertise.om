@@ -39,7 +39,7 @@ export default function Page() {
   const half = Math.ceil(FAQS.length / 2);
 
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       {/* Start main-content */}
       <PageBanner title="FAQ" current="FAQ" />
       {/* end main-content */}

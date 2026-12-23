@@ -35,7 +35,7 @@ function examples(sector: Client['sector']): string {
 
 export default function Page() {
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       <PageBanner title="About Us" current="About Us" />
 
       {/* About Section */}

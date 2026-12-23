@@ -798,7 +798,7 @@ awardBlocks.forEach((block) => {
     }
 	});
 
-	$(document).on('click', '#back-top', function (e) {
+	$(document).on('click', '#back-top, .ja-back-top', function (e) {
 		e.preventDefault();
 		$('html, body').animate({ scrollTop: 0 }, 800);
 	});

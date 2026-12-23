@@ -160,7 +160,7 @@ export default function Page() {
   const hasTestimonials = TESTIMONIALS.length > 0;
 
   return (
-    <SiteShell headerVariant="two" footerVariant="cta">
+    <SiteShell headerVariant="two">
       {/* Hero Section Start */}
       <section className="hero-section-3">
         <div className="hero-3 bg-cover">

@@ -1,199 +1,145 @@
 import { ROUTES } from '@/lib/routes';
 import { SITE } from '@/lib/data/site';
-import {
-  ContactList,
-  FooterBottom,
-  QuickLinksList,
-  SolutionsList,
-  SubscribeWidget,
-} from './parts';
+import { SERVICES, serviceHref } from '@/lib/data/services';
+import CopyButton from './CopyButton';
+
+const GENERAL_LINKS = [
+  { label: 'Home', href: ROUTES.home },
+  { label: 'About Us', href: ROUTES.about },
+  { label: 'Our Work', href: ROUTES.portfolio },
+  { label: 'How We Work', href: ROUTES.pricing },
+  { label: 'Insights', href: ROUTES.insights },
+  { label: 'Contact Us', href: ROUTES.contact },
+];
+
+const SOCIALS = [
+  { label: 'Instagram', href: SITE.instagramHref, icon: 'fa-brands fa-instagram', external: true },
+  { label: 'Threads', href: SITE.threadsHref, icon: 'fa-brands fa-threads', external: true },
+  { label: 'WhatsApp', href: SITE.whatsappHref, icon: 'fa-brands fa-whatsapp', external: true },
+  { label: 'Email', href: SITE.emailHref, icon: 'fa-regular fa-envelope', external: false },
+];
+
+const SECONDARY_LINKS = [
+  { label: 'Our Clients', href: ROUTES.testimonials },
+  { label: 'Our Team', href: ROUTES.team },
+  { label: 'FAQ', href: ROUTES.faq },
+  { label: 'SEO', href: ROUTES.seo },
+];
 
 /**
- * Site footer. Three templates appear in the original markup:
- *  - `'newsletter'` (most pages): logo + "Let's Create" WhatsApp call to action + 2 columns
- *  - `'cta'`        (SEO, Website Dev): "Let's Talk" CTA banner + 4 columns
- *  - `'founder'`    (Founder page): 4 columns + oversized "Just Advertise" text
+ * Site footer, the same on every page: logo, link columns, social tiles,
+ * where the agency is based, the small print, then the brand mark at full size.
  */
-export type FooterVariant = 'newsletter' | 'cta' | 'founder';
-
-function FooterNewsletter() {
+export default function Footer() {
   return (
-    <footer className="footer-section">
-      <div className="shape-1 tm-gsap-animate-circle">
-        <img src="/images/icons/footer-shape-1-1.png" alt="img" />
-      </div>
-      <div className="foorer-area section-padding pb-0">
-        <div className="footer-line">
-          <img src="/images/icons/footer-line1-1.png" alt="" />
-        </div>
-        <div className="container">
-          <div className="footer-top-wrapper wow fadeInUp" data-wow-delay=".2s">
-            <a href={ROUTES.home} className="footer-logo">
-              <img src="/images/logo/white-logo.png" alt={SITE.name} />
-            </a>
-            <div className="footer-info">
-              <a className="mail" href={SITE.emailHref}>
-                {SITE.email}
-              </a>
-              <a className="phone" href={SITE.phoneHref}>
-                {SITE.phone}
-              </a>
-            </div>
-          </div>
-          <div className="footer-widget-wrapper">
-            <div className="row justify-content-between">
-              <div className="col-xl-5 col-lg-6 wow fadeInUp" data-wow-delay=".3s">
-                <div className="footer-content">
-                  <h2 className="title">
-                    Let&rsquo;s Create
-                    <span className="d-xl-block">Something Worth Noticing</span>
-                  </h2>
-                  <h3 className="title-2 ja-ar" lang="ar">{SITE.taglineAr}</h3>
-                  <a
-                    href={SITE.whatsappHref}
-                    className="btn-style-one mt-30"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
-                    <span className="btn-title">Chat on WhatsApp</span>
-                    <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
-                  </a>
-                </div>
-              </div>
-              <div className="col-xl-2 d-none d-xl-block"></div>
-              <div
-                className="col-xl-2 col-sm-6 col-md-6 col-lg-3 wow fadeInUp"
-                data-wow-delay=".5s"
-              >
-                <div className="footer-widget-items mt-40">
-                  <div className="widget-head mb-20">
-                    <h4 className="widget-title">Quick Links</h4>
-                  </div>
-                  <QuickLinksList />
-                </div>
-              </div>
-              <div
-                className="col-xl-2 col-sm-6 col-md-6 col-lg-3 wow fadeInUp"
-                data-wow-delay=".7s"
-              >
-                <div className="footer-widget-items  mt-40">
-                  <div className="widget-head mb-20">
-                    <h4 className="widget-title">Services</h4>
-                  </div>
-                  <SolutionsList />
-                </div>
-              </div>
-            </div>
-          </div>
-          <FooterBottom />
-        </div>
-      </div>
-    </footer>
-  );
-}
+    <footer className="ja-footer">
+      <div className="container">
+        <a href={ROUTES.home} className="ja-footer__logo">
+          <img src="/images/logo/white-logo.png" alt={SITE.name} />
+        </a>
 
-/** Shared 4-column widget row for the CTA and founder footers. */
-function CtaWidgetRow() {
-  return (
-    <div className="row justify-content-between">
-      <div className="col-xl-5 col-lg-6 col-md-7 wow fadeInUp" data-wow-delay=".3s">
-        <SubscribeWidget />
-      </div>
-      <div
-        className="col-xl-2 col-sm-6 col-md-4 col-lg-3 wow fadeInUp"
-        data-wow-delay=".5s"
-      >
-        <div className="footer-widget-items mt-40">
-          <div className="widget-head mb-20">
-            <h4 className="widget-title text-theme-color">Quick Links</h4>
-          </div>
-          <QuickLinksList />
-        </div>
-      </div>
-      <div
-        className="col-xl-2 col-sm-6 col-md-6 col-lg-3 wow fadeInUp"
-        data-wow-delay=".7s"
-      >
-        <div className="footer-widget-items  mt-40">
-          <div className="widget-head mb-20">
-            <h4 className="widget-title text-theme-color">Services</h4>
-          </div>
-          <SolutionsList />
-        </div>
-      </div>
-      <div
-        className="col-xl-2 col-sm-6 col-md-6 col-lg-3 wow fadeInUp"
-        data-wow-delay=".7s"
-      >
-        <div className="footer-widget-items  mt-40">
-          <div className="widget-head mb-20">
-            <h4 className="widget-title text-theme-color">Contact</h4>
-          </div>
-          <ContactList />
-        </div>
-      </div>
-    </div>
-  );
-}
+        <div className="ja-footer__cols">
+          <nav className="ja-footer__col" aria-label="General">
+            <h4 className="ja-footer__heading">General</h4>
+            <ul>
+              {GENERAL_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-function FooterCta() {
-  return (
-    <footer className="footer-section">
-      <div className="footer-vec tm-gsap-animate-circle">
-        <img src="/images/icons/footer-vec-2-1.png" alt="" />
-      </div>
-      <div className="foorer-area">
-        <div className="footer-line-2">
-          <img src="/images/icons/footer-line2-1.png" alt="" />
+          <nav className="ja-footer__col" aria-label="Services">
+            <h4 className="ja-footer__heading">Services</h4>
+            <ul>
+              {SERVICES.map((service) => (
+                <li key={service.slug}>
+                  <a href={serviceHref(service)}>{service.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="ja-footer__col">
+            <h4 className="ja-footer__heading">Contact</h4>
+            <ul>
+              <li>
+                <a href={SITE.phoneHref}>{SITE.phone}</a>
+                <CopyButton value={SITE.phone} label="phone number" />
+              </li>
+              <li>
+                <a href={SITE.emailHref}>{SITE.email}</a>
+                <CopyButton value={SITE.email} label="email address" />
+              </li>
+              <li>
+                <a href={SITE.instagramHref} target="_blank" rel="noopener noreferrer">
+                  {SITE.instagramHandle}
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div className="container">
-          <div
-            className="footer-lets-talk bg-cover"
-            style={{ backgroundImage: "url('/images/background/footer-lets-talk-bg.jpg')" }}
+
+        <div className="ja-footer__actions">
+          <ul className="ja-footer__socials">
+            {SOCIALS.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  aria-label={social.label}
+                  {...(social.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <i className={social.icon} aria-hidden="true"></i>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="#top" className="ja-footer__top ja-back-top">
+            Back to the top <i className="fa-solid fa-arrow-up" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div className="ja-footer__based">
+          <span>Based in</span>
+          <p>{SITE.location}</p>
+        </div>
+
+        <p className="ja-footer__note">
+          Let&rsquo;s create something worth noticing. <a href={ROUTES.contact}>Start a project</a>
+        </p>
+
+        <div className="ja-footer__legal">
+          <p>
+            <span>© {new Date().getFullYear()} {SITE.legalName}.</span>
+            <span>All rights reserved</span>
+          </p>
+          <a
+            href={SITE.whatsappHref}
+            className="ja-footer__cta"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <h2 className="title char-animation">
-              Let&rsquo;s Create Something <br />
-              Worth Noticing
-            </h2>
-            <a href={ROUTES.contact} className="circle-btn wow fadeInUp" data-wow-delay=".3s">
-              <img src="/images/icons/arrow2.png" alt="" />
-            </a>
+            <i className="fa-solid fa-arrow-up" aria-hidden="true"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+          <ul className="ja-footer__secondary">
+            {SECONDARY_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="ja-footer__mark">
+          <div className="ja-footer__mark-tile">
+            <p className="ja-ar" lang="ar">{SITE.taglineAr}</p>
+            <span>{SITE.descriptor}</span>
           </div>
-          <div className="footer-widget-wrapper">
-            <CtaWidgetRow />
-          </div>
-          <FooterBottom />
+          <img src="/images/logo/logo-giant.png" alt="" width={1972} height={1018} loading="lazy" />
         </div>
       </div>
     </footer>
   );
-}
-
-function FooterFounder() {
-  return (
-    <footer className="footer-section">
-      <div className="footer-vec-4 tm-gsap-animate-circle d-none d-xxl-block">
-        <img src="/images/icons/footer-vec-4-1.png" alt="" />
-      </div>
-      <div className="foorer-area">
-        <div className="footer-line-2 d-none d-xxl-block">
-          <img src="/images/icons/footer-line2-1.png" alt="" />
-        </div>
-        <div className="container">
-          <div className="footer-widget-wrapper style-four">
-            <CtaWidgetRow />
-          </div>
-          <div className="justadvertise-text text-scale-anim">Just Advertise</div>
-          <FooterBottom />
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-export default function Footer({ variant = 'newsletter' }: { variant?: FooterVariant }) {
-  if (variant === 'cta') return <FooterCta />;
-  if (variant === 'founder') return <FooterFounder />;
-  return <FooterNewsletter />;
 }

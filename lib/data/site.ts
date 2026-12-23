@@ -1,3 +1,4 @@
+import { CLIENTS } from './clients';
 /**
  * Just Advertise — the facts every page draws on.
  *
@@ -29,8 +30,8 @@ export const SITE = {
 
 /** Numbers we can stand behind. */
 export const STATS = {
-  /** Logos on the 2026 clientele sheet. */
-  brands: 27,
+  /** Every brand in the client list. */
+  brands: CLIENTS.length,
   /** Core services in the company profile. */
   services: 6,
   /** Instagram community, rounded down (6,337 in Dec 2026). */

@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   if (!service) notFound();
 
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       <PageBanner title={service.title} current="Services" />
 
       {/* Start Services Details */}

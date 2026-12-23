@@ -52,7 +52,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const others = INSIGHTS.filter((item) => item.slug !== insight.slug);
 
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       <PageBanner title="Insights" current={insight.category} />
 
       {/* Blog Details Start */}

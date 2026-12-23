@@ -21,7 +21,7 @@ const TAG_STYLES = ['tag-box', 'tag-box bg-2', 'tag-box bg-3'];
 
 export default function Page() {
   return (
-    <SiteShell headerVariant="two" footerVariant="founder">
+    <SiteShell headerVariant="two">
       {/* Hero Section Start */}
       <section className="hero-section hero-4 bg-cover">
         <div className="hero-1-bg-stack" aria-hidden="true">

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import PageBanner from '@/components/PageBanner';
-import BrandSlider from '@/components/sections/BrandSlider';
+import ClientWall from '@/components/sections/ClientWall';
 import { SERVICES, serviceHref } from '@/lib/data/services';
 import { SITE } from '@/lib/data/site';
 import { WORK, WorkItem, workImage } from '@/lib/data/work';
@@ -64,7 +64,7 @@ export default function Page() {
   const right = WORK.filter((_, i) => i % 2 === 1);
 
   return (
-    <SiteShell headerVariant="two" footerVariant="newsletter">
+    <SiteShell headerVariant="two">
       <PageBanner title="Our Work" current="Work" />
 
       {/* Project Section Start */}
@@ -103,7 +103,7 @@ export default function Page() {
       {/* Project Section End */}
 
       {/* The brands behind the work */}
-      <BrandSlider />
+      <ClientWall />
     </SiteShell>
   );
 }
