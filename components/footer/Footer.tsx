@@ -1,4 +1,5 @@
 import { ROUTES } from '@/lib/routes';
+import { SITE } from '@/lib/data/site';
 import {
   ContactList,
   FooterBottom,
@@ -9,7 +10,7 @@ import {
 
 /**
  * Site footer. Three templates appear in the original markup:
- *  - `'newsletter'` (14 pages): logo + "Let's Talk" newsletter form + 2 columns
+ *  - `'newsletter'` (most pages): logo + "Let's Create" WhatsApp call to action + 2 columns
  *  - `'cta'`        (SEO, Website Dev): "Let's Talk" CTA banner + 4 columns
  *  - `'founder'`    (Founder page): 4 columns + oversized "Just Advertise" text
  */
@@ -28,22 +29,14 @@ function FooterNewsletter() {
         <div className="container">
           <div className="footer-top-wrapper wow fadeInUp" data-wow-delay=".2s">
             <a href={ROUTES.home} className="footer-logo">
-              <img src="/images/logo/white-logo.png" alt="" />
+              <img src="/images/logo/white-logo.png" alt={SITE.name} />
             </a>
             <div className="footer-info">
-              <a
-                className="mail"
-                href="/cdn-cgi/l/email-protection#17797272737f727b675774787a6776796e3974787a"
-              >
-                <span
-                  className="__cf_email__"
-                  data-cfemail="caa4afafaea2afa6ba8aa9a5a7baaba4b3e4a9a5a7"
-                >
-                  [email&#160;protected]
-                </span>
+              <a className="mail" href={SITE.emailHref}>
+                {SITE.email}
               </a>
-              <a className="phone" href="tel:+12345678900">
-                (+123) 456789 00
+              <a className="phone" href={SITE.phoneHref}>
+                {SITE.phone}
               </a>
             </div>
           </div>
@@ -52,24 +45,20 @@ function FooterNewsletter() {
               <div className="col-xl-5 col-lg-6 wow fadeInUp" data-wow-delay=".3s">
                 <div className="footer-content">
                   <h2 className="title">
-                    Let&rsquo;s Talk
-                    <span className="d-xl-block">Work Together</span>
+                    Let&rsquo;s Create
+                    <span className="d-xl-block">Something Worth Noticing</span>
                   </h2>
-                  <h3 className="title-2">Get the latest inspiration &amp; insights</h3>
-                  <form method="post" action="#">
-                    <div className="form-group">
-                      <input
-                        type="email"
-                        name="email"
-                        className="email"
-                        placeholder="Enter your email"
-                        required
-                      />
-                      <button type="button" className="circle-btn">
-                        <i className="fa-light fa-paper-plane"></i>
-                      </button>
-                    </div>
-                  </form>
+                  <h3 className="title-2 ja-ar" lang="ar">{SITE.taglineAr}</h3>
+                  <a
+                    href={SITE.whatsappHref}
+                    className="btn-style-one mt-30"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
+                    <span className="btn-title">Chat on WhatsApp</span>
+                    <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
+                  </a>
                 </div>
               </div>
               <div className="col-xl-2 d-none d-xl-block"></div>
@@ -79,7 +68,7 @@ function FooterNewsletter() {
               >
                 <div className="footer-widget-items mt-40">
                   <div className="widget-head mb-20">
-                    <h4 className="widget-title">Quick Link</h4>
+                    <h4 className="widget-title">Quick Links</h4>
                   </div>
                   <QuickLinksList />
                 </div>
@@ -90,7 +79,7 @@ function FooterNewsletter() {
               >
                 <div className="footer-widget-items  mt-40">
                   <div className="widget-head mb-20">
-                    <h4 className="widget-title">Our Solutions</h4>
+                    <h4 className="widget-title">Services</h4>
                   </div>
                   <SolutionsList />
                 </div>
@@ -117,7 +106,7 @@ function CtaWidgetRow() {
       >
         <div className="footer-widget-items mt-40">
           <div className="widget-head mb-20">
-            <h4 className="widget-title text-theme-color">Quick Link</h4>
+            <h4 className="widget-title text-theme-color">Quick Links</h4>
           </div>
           <QuickLinksList />
         </div>
@@ -128,7 +117,7 @@ function CtaWidgetRow() {
       >
         <div className="footer-widget-items  mt-40">
           <div className="widget-head mb-20">
-            <h4 className="widget-title text-theme-color">Our Solutions</h4>
+            <h4 className="widget-title text-theme-color">Services</h4>
           </div>
           <SolutionsList />
         </div>
@@ -164,8 +153,8 @@ function FooterCta() {
             style={{ backgroundImage: "url('/images/background/footer-lets-talk-bg.jpg')" }}
           >
             <h2 className="title char-animation">
-              Let&rsquo;s Talk Schedule <br />
-              Consultation Today!
+              Let&rsquo;s Create Something <br />
+              Worth Noticing
             </h2>
             <a href={ROUTES.contact} className="circle-btn wow fadeInUp" data-wow-delay=".3s">
               <img src="/images/icons/arrow2.png" alt="" />

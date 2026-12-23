@@ -1,4 +1,5 @@
 import { ROUTES } from './routes';
+import { SERVICES, serviceHref } from './data/services';
 
 export interface NavItem {
   label: string;
@@ -20,24 +21,22 @@ export const NAVIGATION: NavItem[] = [
     href: '#',
     children: [
       { label: 'About Us', href: ROUTES.about },
-      { label: 'About Founder', href: ROUTES.founder },
+      { label: 'Our Founder', href: ROUTES.founder },
       { label: 'Team', href: ROUTES.team },
-      { label: 'Testimonials', href: ROUTES.testimonials },
-      { label: 'Faq', href: ROUTES.faq },
+      { label: 'FAQ', href: ROUTES.faq },
     ],
   },
-  { label: 'Portfolio', href: ROUTES.portfolio },
+  { label: 'Work', href: ROUTES.portfolio },
   {
     label: 'Services',
     href: '#',
     children: [
-      { label: 'Branding & Marketing', href: ROUTES.home },
+      ...SERVICES.map((service) => ({ label: service.title, href: serviceHref(service) })),
       { label: 'SEO', href: ROUTES.seo },
-      { label: 'Website Development', href: ROUTES.websiteDevelopment },
       { label: 'All Services', href: ROUTES.services },
     ],
   },
-  { label: 'Pricing', href: ROUTES.pricing },
+  { label: 'How We Work', href: ROUTES.pricing },
   { label: 'Insights', href: ROUTES.insights },
   { label: 'Contact', href: ROUTES.contact },
 ];

@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 import Scripts from '@/components/Scripts';
 
 export const metadata: Metadata = {
-  title: 'Just Advertise – Digital Marketing Excellence',
-  description: 'Just Advertise – Digital Marketing Excellence',
+  title: 'Just Advertise | Creative Agency in Muscat, Oman',
+  description:
+    'Just Advertise is a creative agency in Muscat, Oman. Branding, content and digital marketing: social media, reels, photography, websites and more.',
   icons: { icon: '/images/favicon.png', shortcut: '/images/favicon.png' },
 };
 
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         */}
         <link rel="stylesheet" href="/css/bootstrap.min.css" />
         <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/just-advertise.css" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
       </head>
       <body>

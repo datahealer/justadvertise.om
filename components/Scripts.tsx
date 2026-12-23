@@ -26,7 +26,6 @@ import { useEffect } from 'react';
  * registered handlers and reproduces the original end-of-body timing.
  */
 const SCRIPTS: string[] = [
-  '/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js',
   '/js/jquery.js',
   '/js/popper.min.js',
   '/js/bootstrap.min.js',

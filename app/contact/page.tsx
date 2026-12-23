@@ -1,8 +1,21 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import PageBanner from '@/components/PageBanner';
+import ContactForm from '@/components/ContactForm';
+import { SITE } from '@/lib/data/site';
 
-export const metadata: Metadata = { title: 'Just Advertise – Contact Us' };
+export const metadata: Metadata = {
+  title: 'Contact | Just Advertise',
+  description: `Talk to Just Advertise in Muscat, Oman. Call or WhatsApp ${SITE.phone}, email us or send a message. Every project starts with a discovery call.`,
+};
+
+function SparkIcon() {
+  return (
+    <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6.81319 14.6759C6.83947 14.8971 7.16053 14.8971 7.18681 14.6759L7.40705 12.8197C7.69143 10.4229 9.58112 8.53323 11.9779 8.24884L13.834 8.0286C14.0553 8.00233 14.0553 7.68127 13.834 7.65499L11.9779 7.43475C9.58112 7.15036 7.69143 5.26068 7.40705 2.86391L7.18681 1.00776C7.16053 0.786476 6.83947 0.786476 6.81319 1.00776L6.59296 2.86391C6.30857 5.26068 4.41888 7.15036 2.02209 7.43475L0.165943 7.65499C-0.0553144 7.68127 -0.0553144 8.00233 0.165943 8.0286L2.02209 8.24884C4.41888 8.53323 6.30857 10.4229 6.59296 12.8197L6.81319 14.6759Z" fill="currentColor" />
+    </svg>
+  );
+}
 
 export default function Page() {
   return (
@@ -18,89 +31,101 @@ export default function Page() {
             <div className="col-xl-7 col-lg-6">
               <div className="section-title mb-30">
                 <div className="sub-title">
-                  <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M6.81319 14.6759C6.83947 14.8971 7.16053 14.8971 7.18681 14.6759L7.40705 12.8197C7.69143 10.4229 9.58112 8.53323 11.9779 8.24884L13.834 8.0286C14.0553 8.00233 14.0553 7.68127 13.834 7.65499L11.9779 7.43475C9.58112 7.15036 7.69143 5.26068 7.40705 2.86391L7.18681 1.00776C7.16053 0.786476 6.83947 0.786476 6.81319 1.00776L6.59296 2.86391C6.30857 5.26068 4.41888 7.15036 2.02209 7.43475L0.165943 7.65499C-0.0553144 7.68127 -0.0553144 8.00233 0.165943 8.0286L2.02209 8.24884C4.41888 8.53323 6.30857 10.4229 6.59296 12.8197L6.81319 14.6759Z" fill="currentColor" />
-                  </svg>
-                  <span>Send us email</span>
+                  <SparkIcon />
+                  <span>Send us a message</span>
                 </div>
-                <h2 className="title split-text split-in-right">Feel free to write</h2>
+                <h2 className="title split-text split-in-right">Tell us about your brand</h2>
               </div>
-              {/* Contact Form */}
-              <form id="contact_form" name="contact_form" className="" action="/includes/sendmail.php" method="post">
+              {/* Contact Form: hands the message to WhatsApp (see components/ContactForm) */}
+              <ContactForm id="enquiry_form">
                 <div className="row">
                   <div className="col-sm-6">
                     <div className="mb-3">
-                      <input name="form_name" className="form-control" type="text" placeholder="Enter Name" />
+                      <input name="name" className="form-control" type="text" placeholder="Your Name" aria-label="Your name" autoComplete="name" required />
                     </div>
                   </div>
                   <div className="col-sm-6">
                     <div className="mb-3">
-                      <input name="form_email" className="form-control required email" type="email" placeholder="Enter Email" />
+                      <input name="email" className="form-control" type="email" placeholder="Your Email" aria-label="Your email" autoComplete="email" />
                     </div>
                   </div>
                 </div>
                 <div className="row">
                   <div className="col-sm-6">
                     <div className="mb-3">
-                      <input name="form_subject" className="form-control required" type="text" placeholder="Enter Subject" />
+                      <input name="subject" className="form-control" type="text" placeholder="What Do You Need?" aria-label="What do you need?" />
                     </div>
                   </div>
                   <div className="col-sm-6">
                     <div className="mb-3">
-                      <input name="form_phone" className="form-control" type="text" placeholder="Enter Phone" />
+                      <input name="phone" className="form-control" type="tel" placeholder="Your Phone" aria-label="Your phone" autoComplete="tel" />
                     </div>
                   </div>
                 </div>
                 <div className="mb-3">
-                  <textarea name="form_message" className="form-control required" rows={7} placeholder="Enter Message"></textarea>
+                  <textarea name="message" className="form-control" rows={7} placeholder="Tell us about your brand and what you want to achieve" aria-label="Your message" required></textarea>
                 </div>
                 <div className="mb-5 theme-btn-main">
-                  <button type="submit" className="btn-style-one mb-2 mb-sm-0" data-loading-text="Please wait...">
+                  <button type="submit" className="btn-style-one mb-2 mb-sm-0 me-2">
                     <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
-                    <span className="btn-title">Send message</span>
+                    <span className="btn-title">Send via WhatsApp</span>
                     <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
                   </button>
-                  <button type="reset" className="btn-style-one" data-loading-text="Please wait...">
+                  <button type="reset" className="btn-style-one">
                     <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
                     <span className="btn-title">Reset</span>
                     <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
                   </button>
                 </div>
-              </form>
-              {/* Contact Form Validation */}
+              </ContactForm>
             </div>
             <div className="col-xl-5 col-lg-6">
               <div className="contact-details__right">
                 <div className="section-title mb-30">
                   <div className="sub-title">
-                    <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M6.81319 14.6759C6.83947 14.8971 7.16053 14.8971 7.18681 14.6759L7.40705 12.8197C7.69143 10.4229 9.58112 8.53323 11.9779 8.24884L13.834 8.0286C14.0553 8.00233 14.0553 7.68127 13.834 7.65499L11.9779 7.43475C9.58112 7.15036 7.69143 5.26068 7.40705 2.86391L7.18681 1.00776C7.16053 0.786476 6.83947 0.786476 6.81319 1.00776L6.59296 2.86391C6.30857 5.26068 4.41888 7.15036 2.02209 7.43475L0.165943 7.65499C-0.0553144 7.68127 -0.0553144 8.00233 0.165943 8.0286L2.02209 8.24884C4.41888 8.53323 6.30857 10.4229 6.59296 12.8197L6.81319 14.6759Z" fill="currentColor" />
-                    </svg>
-                    <span>Need any help?</span>
+                    <SparkIcon />
+                    <span>Prefer to talk?</span>
                   </div>
-                  <h2 className="title split-text split-in-right">Get in touch with us</h2>
-                  <div className="text mt-3">Lorem ipsum is simply free text available dolor sit amet consectetur notted adipisicing elit sed do eiusmod tempor incididunt simply dolore magna.</div>
+                  <h2 className="title split-text split-in-right">It starts with a discovery call</h2>
+                  <div className="text mt-3">
+                    We get to know your brand, your goals and what success looks like to you. Then we come back with a
+                    plan and a quote built around your needs and budget.
+                  </div>
                 </div>
                 <ul className="list-unstyled contact-details__info">
                   <li className="d-block d-sm-flex align-items-sm-center ">
                     <div className="icon"><span className="lnr-icon-phone-plus"></span></div>
                     <div className="text ml-xs--0 mt-xs-10">
-                      <h5 className="mb-1">Have any question?</h5>
-                      <a href="tel:980089850"><span>Free</span> +92 (020)-9850</a>
+                      <h5 className="mb-1">Call us</h5>
+                      <a href={SITE.phoneHref}>{SITE.phone}</a>
+                    </div>
+                  </li>
+                  <li className="d-block d-sm-flex align-items-sm-center ">
+                    <div className="icon"><span className="fa-brands fa-whatsapp"></span></div>
+                    <div className="text ml-xs--0 mt-xs-10">
+                      <h5 className="mb-1">Chat on WhatsApp</h5>
+                      <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">{SITE.phone}</a>
                     </div>
                   </li>
                   <li className="d-block d-sm-flex align-items-sm-center ">
                     <div className="icon"><span className="lnr-icon-envelope1"></span></div>
                     <div className="text ml-xs--0 mt-xs-10">
-                      <h5 className="mb-1">Write email</h5>
-                      <a href="/cdn-cgi/l/email-protection#93fdf6f6f7fbf6ffe3d3f0fcfee3f2fdeabdf0fcfe"><span className="__cf_email__" data-cfemail="36585353525e535a467655595b4657584f1855595b">[email&#160;protected]</span></a>
+                      <h5 className="mb-1">Write to us</h5>
+                      <a href={SITE.emailHref}>{SITE.email}</a>
+                    </div>
+                  </li>
+                  <li className="d-block d-sm-flex align-items-sm-center ">
+                    <div className="icon"><span className="fa-brands fa-instagram"></span></div>
+                    <div className="text ml-xs--0 mt-xs-10">
+                      <h5 className="mb-1">See the work</h5>
+                      <a href={SITE.instagramHref} target="_blank" rel="noopener noreferrer">{SITE.instagramHandle}</a>
                     </div>
                   </li>
                   <li className="d-block d-sm-flex align-items-sm-center ">
                     <div className="icon"><span className="lnr-icon-location"></span></div>
                     <div className="text ml-xs--0 mt-xs-10">
-                      <h5 className="mb-1">Visit anytime</h5>
-                      <span>66 broklyn golden street. New York</span>
+                      <h5 className="mb-1">Based in</h5>
+                      <span>{SITE.location}</span>
                     </div>
                   </li>
                 </ul>
@@ -111,9 +136,15 @@ export default function Page() {
       </section>
       {/* Contact Details End */}
 
-      {/* Map Section */}
+      {/* Map Section: Muscat as a city, no street address */}
       <section className="map-section">
-        <iframe className="map w-100" src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1%20Grafton%20Street,%20Dublin,%20Ireland+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+        <iframe
+          className="map w-100"
+          title="Map of Muscat, Sultanate of Oman"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Muscat,%20Oman&amp;t=&amp;z=10&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+        ></iframe>
       </section>
       {/* End Map Section */}
     </SiteShell>

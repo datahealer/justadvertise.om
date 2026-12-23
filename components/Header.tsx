@@ -1,5 +1,6 @@
 import { NAVIGATION } from '@/lib/navigation';
 import { ROUTES } from '@/lib/routes';
+import { SITE } from '@/lib/data/site';
 
 /**
  * Site header. Two layout variants exist in the original markup:
@@ -65,7 +66,7 @@ function Logo() {
   return (
     <div className="logo">
       <a href={ROUTES.home}>
-        <img src={LOGO} alt="" />
+        <img src={LOGO} alt={SITE.name} />
       </a>
     </div>
   );
@@ -113,7 +114,7 @@ export default function Header({ variant = 'two' }: { variant?: HeaderVariant })
           <div className="upper-box">
             <div className="nav-logo">
               <a href={ROUTES.home}>
-                <img src={LOGO} alt="" />
+                <img src={LOGO} alt={SITE.name} />
               </a>
             </div>
             <div className="close-btn">
@@ -128,52 +129,35 @@ export default function Header({ variant = 'two' }: { variant?: HeaderVariant })
             <li>
               <div className="contact-info-box">
                 <i className="icon lnr-icon-phone-handset"></i>
-                <span className="title">Call Now</span>
-                <a href="tel:+92880098670">+92 (8800) - 98670</a>
+                <span className="title">Call or WhatsApp</span>
+                <a href={SITE.phoneHref}>{SITE.phone}</a>
               </div>
             </li>
             <li>
               <div className="contact-info-box">
                 <span className="icon lnr-icon-envelope1"></span>
                 <span className="title">Send Email</span>
-                <a href="/cdn-cgi/l/email-protection#137b767f6353707c7e63727d6a3d707c7e">
-                  <span
-                    className="__cf_email__"
-                    data-cfemail="fd9598918dbd9e92908d9c9384d39e9290"
-                  >
-                    [email&#160;protected]
-                  </span>
-                </a>
+                <a href={SITE.emailHref}>{SITE.email}</a>
               </div>
             </li>
             <li>
               <div className="contact-info-box">
-                <span className="icon lnr-icon-clock"></span>
-                <span className="title">Send Email</span>
-                Mon - Sat 8:00 - 6:30, Sunday - CLOSED
+                <span className="icon lnr-icon-map-marker"></span>
+                <span className="title">Find Us</span>
+                {SITE.location}
               </div>
             </li>
           </ul>
 
           <ul className="social-links">
             <li>
-              <a href="#">
-                <i className="fab fa-twitter"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#">
-                <i className="fab fa-facebook-f"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#">
-                <i className="fab fa-pinterest"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#">
+              <a href={SITE.instagramHref} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <i className="fab fa-instagram"></i>
+              </a>
+            </li>
+            <li>
+              <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <i className="fab fa-whatsapp"></i>
               </a>
             </li>
           </ul>
@@ -187,7 +171,7 @@ export default function Header({ variant = 'two' }: { variant?: HeaderVariant })
           <div className="inner-container">
             <div className="logo">
               <a href={ROUTES.home}>
-                <img src={LOGO} alt="img" />
+                <img src={LOGO} alt={SITE.name} />
               </a>
             </div>
 

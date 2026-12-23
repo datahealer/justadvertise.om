@@ -1,7 +1,138 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
+import InsightCards from '@/components/sections/InsightCards';
+import { ROUTES } from '@/lib/routes';
+import { ENGAGEMENTS, STATS } from '@/lib/data/site';
+import { SERVICES, serviceHref } from '@/lib/data/services';
+import { CLIENTS } from '@/lib/data/clients';
+import { WORK, workImage } from '@/lib/data/work';
+import { TESTIMONIALS } from '@/lib/data/people';
 
-export const metadata: Metadata = { title: 'Just Advertise – SEO Services' };
+export const metadata: Metadata = {
+  title: 'SEO | Just Advertise',
+  description:
+    'Search optimisation for businesses in Oman, built into our web design and content work. Keyword research, on-page and technical SEO, and content in Arabic and English.',
+};
+
+const DELAYS = ['.3s', '.5s', '.7s'];
+
+/** SEO sits inside two of the six services: web design and content creation. */
+const webService = SERVICES.find((service) => service.slug === 'web-design-development');
+const contentService = SERVICES.find((service) => service.slug === 'content-creation');
+const webHref = webService ? serviceHref(webService) : ROUTES.websiteDevelopment;
+const contentHref = contentService ? serviceHref(contentService) : ROUTES.services;
+
+/** The five things search work is made of. Generic SEO activities, described plainly. */
+const SEO_SERVICES = [
+  {
+    number: '01',
+    title: 'SEO Audit & Strategy',
+    text: 'We look at how your site reads to search engines today, see who shows up ahead of you and why, then set clear priorities. You get a plan, not a pile of jargon.',
+    visual: 'web-azzan',
+    href: ROUTES.contact,
+    cta: 'Ask for an Audit',
+  },
+  {
+    number: '02',
+    title: 'On-Page SEO',
+    text: 'Titles, headings, descriptions and copy tuned to the words your customers use, in Arabic and in English. Every page gets one clear job to do.',
+    visual: 'web-cheese-cloud',
+    href: webHref,
+    cta: 'See Web Design',
+  },
+  {
+    number: '03',
+    title: 'Technical SEO',
+    text: 'Pages that load fast, work on a phone and follow a structure search engines can read. We build it in from the first page, or fix it on the site you already have.',
+    visual: 'web-azzan',
+    href: webHref,
+    cta: 'See Web Design',
+  },
+  {
+    number: '04',
+    title: 'Content Marketing',
+    text: 'Articles, pages and captions that answer what people are searching for. Written for readers first, so they can rank and still sound like you.',
+    visual: 'social-media',
+    href: contentHref,
+    cta: 'See Content Creation',
+  },
+  {
+    number: '05',
+    title: 'Link Building',
+    text: 'Listings, directories and mentions from places that matter in Oman. Earned through real work and real relationships, never bought in bulk.',
+    visual: 'photography',
+    href: ROUTES.contact,
+    cta: 'Talk to Us',
+  },
+];
+
+/** The two website projects, plus the content work that feeds search. */
+const SEO_WORK = ['azzan-al-sabari-website', 'cheese-cloud-website', 'social-media-management']
+  .map((slug) => WORK.find((item) => item.slug === slug))
+  .filter((item): item is (typeof WORK)[number] => Boolean(item));
+
+/** Discovery, analysis, creation and delivery, as they apply to search. */
+const SEO_PROCESS = [
+  {
+    step: 'Step 01',
+    title: 'Discovery & Audit',
+    text: 'A discovery call, then a close look at your site, your competitors and what people in Oman search for.',
+  },
+  {
+    step: 'Step 02',
+    title: 'Keyword & Content Plan',
+    text: 'We choose the Arabic and English keywords worth going after and match each one to a page.',
+  },
+  {
+    step: 'Step 03',
+    title: 'Create, Deliver, Refine',
+    text: 'We fix, write and publish on time, then keep refining with what the numbers tell us.',
+  },
+];
+
+const SEO_FAQS = [
+  {
+    question: 'How long does SEO take to work?',
+    answer:
+      'Months, not days. Search engines need time to read your changes and to trust your pages, so expect steady progress over several months rather than a jump overnight. We will not promise you a position or a date. We will show you what is moving, every month.',
+  },
+  {
+    question: 'Do you research Arabic keywords as well as English?',
+    answer:
+      'Yes. People in Oman search in both languages, often for the same thing in very different words. We research each language on its own and write for both, so your Arabic pages are not just a translation of the English ones.',
+    example: { en: 'best café in Muscat', ar: 'أفضل كافيه في مسقط' },
+  },
+  {
+    question: 'Do I need a new website for SEO?',
+    answer:
+      'Not always. If your current site is sound, we improve what is there. If it is slow, awkward on a phone or hard to update, a rebuild is often the quicker route. We will tell you honestly which one it is after the audit.',
+  },
+  {
+    question: 'What do you report on?',
+    answer:
+      'A plain-language review each month: the searches bringing people to your site, how your pages are doing for the keywords we agreed, what we published or fixed, and what comes next. No jargon and no vanity numbers.',
+  },
+  {
+    question: 'How much does SEO cost?',
+    answer:
+      'It depends on your site, your market and how much content you need, so we quote after the discovery call. SEO can be part of a website project, a content plan, or a part-time or full-time engagement.',
+  },
+];
+
+/** What people tend to look for in each sector we work with. */
+const SECTOR_SEARCHES: Record<(typeof CLIENTS)[number]['sector'], string> = {
+  'Food & Hospitality': 'Menus, tables, delivery',
+  'Beauty & Wellness': 'Bookings near me',
+  'Finance & Corporate': 'Expertise and trust',
+  'Retail & Lifestyle': 'Products and prices',
+};
+
+type Sector = (typeof CLIENTS)[number]['sector'];
+
+/** Listed in the order above, and only while a client on the sheet belongs to it. */
+const SECTORS = (Object.keys(SECTOR_SEARCHES) as Sector[]).filter((sector) =>
+  CLIENTS.some((client) => client.sector === sector),
+);
 
 export default function Page() {
   return (
@@ -24,37 +155,29 @@ export default function Page() {
         <div className="container">
           <div className="hero-content">
             <h1 className="hero-title wow fadeInUp" data-wow-delay=".3s">
-              Grow Your Business with Data
-              <span> Driven SEO</span>
+              Get Found When Oman
+              <span> Goes Searching</span>
             </h1>
             <div className="hero-items wow fadeInUp" data-wow-delay=".5s">
               <div className="hero-info">
                 <div className="ratting-top">
-                  <span>4.8 </span>
+                  <span>{STATS.brands} </span>
                   <div className="star">
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <div className="text">Based on 204 Reviews</div>
+                    <div className="text">
+                      brands we have
+                      <br />
+                      worked with
+                    </div>
                   </div>
-                </div>
-                <div className="client-image">
-                  <img src="/images/banner/client1.jpg" alt="img" className="icon-1" />
-                  <img src="/images/banner/client2.jpg" alt="img" className="icon-2" />
-                  <img src="/images/banner/client3.jpg" alt="img" className="icon-3" />
-                  <img src="/images/banner/client4.jpg" alt="img" className="icon-4" />
-                  <span>+</span>
                 </div>
               </div>
               <div className="content">
                 <div className="hero-text">
-                  From startups to established companies, we create high-impact digital solutions that attract, engage, and convert customers.
+                  Quality means little if nobody can find you. We make sure your website shows up when people in Oman search, in Arabic and in English.
                 </div>
-                <a href="/about" className="btn-style-one">
+                <a href={ROUTES.contact} className="btn-style-one">
                   <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
-                  <span className="btn-title">Discover More</span>
+                  <span className="btn-title">Talk to Us</span>
                   <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
                 </a>
               </div>
@@ -74,17 +197,17 @@ export default function Page() {
         <div className="container">
           <div className="about-items-2">
             <h2 className="title title tx-title sec_title  tm-itm-title tm-itm-anim">
-              We are a results-driven digital agency helping modern businesses build strong online presences. Our team blends creativity and technology to deliver user-friendlydigital solutions.
+              A website works 24/7, but only if people can find it. We build search into your site and your content, so the right customers in Oman land on you, not on someone else.
             </h2>
             <div className="about-btn wow fadeInUp">
-              <a href="/about" className="btn-style-one">
+              <a href={webHref} className="btn-style-one">
                 <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
-                <span className="btn-title">Discover More</span>
+                <span className="btn-title">See Web Design</span>
                 <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
               </a>
             </div>
             <div className="about-thumb wow fadeInUp" data-wow-delay=".3s">
-              <img src="/images/resource/about-2-1.jpg" alt="" />
+              <img src={workImage('social-media', '1320x458')} alt="Social pages and content managed by Just Advertise" />
             </div>
           </div>
         </div>
@@ -98,21 +221,21 @@ export default function Page() {
               <div className="col-xl-7 col-lg-7">
                 <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
                   <img src="/images/icons/star.png" alt="img" />
-                  Our Service
+                  What We Do
                 </span>
                 <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                  Helping You Succeed
-                  <span>Through Digital Services</span>
+                  Five Ways We Help
+                  <span>People Find You</span>
                 </h2>
               </div>
               <div className="col-xl-5 col-lg-5 wow fadeInUp" data-wow-delay=".3s">
                 <div className="sercice-top-text text-end">
                   <div className="top-text">
-                    It is a long established fact that read will be distracted by the readable content of a page when
+                    Search is part of our web design and content work, not a separate add-on.
                   </div>
-                  <a href="/services" className="btn-style-one">
+                  <a href={ROUTES.services} className="btn-style-one">
                     <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
-                    <span className="btn-title">View All Service</span>
+                    <span className="btn-title">View All Services</span>
                     <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
                   </a>
                 </div>
@@ -123,154 +246,43 @@ export default function Page() {
             <div className="service-line"></div>
             <div className="row">
               <div className="col-xl-6 col-lg-6 wow fadeInUp" data-wow-delay=".3s">
-                <div className="service-block-two">
-                  <div className="inner-box active" data-index="1">
-                    <h4 className="title">
-                      <a href="/service-details">
-                        <span className="number">01</span> SEO Audit & Strategy
+                {SEO_SERVICES.map((item, i) => (
+                  <div className="service-block-two" key={item.number}>
+                    <div className={i === 0 ? 'inner-box active' : 'inner-box'} data-index={i + 1}>
+                      <h4 className="title">
+                        <a href={item.href}>
+                          <span className="number">{item.number}</span> {item.title}
+                        </a>
+                      </h4>
+                      <a href={item.href} className="arrow-icon" aria-label={item.cta}>
+                        <i className="fa-solid fa-arrow-right"></i>
                       </a>
-                    </h4>
-                    <a href="/service-details" className="arrow-icon">
-                      <i className="fa-solid fa-arrow-right"></i>
-                    </a>
+                    </div>
                   </div>
-                </div>
-                <div className="service-block-two">
-                  <div className="inner-box" data-index="2">
-                    <h4 className="title">
-                      <a href="/service-details">
-                        <span className="number">02</span> On-Page SEO
-                      </a>
-                    </h4>
-                    <a href="/service-details" className="arrow-icon">
-                      <i className="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-                <div className="service-block-two">
-                  <div className="inner-box" data-index="3">
-                    <h4 className="title">
-                      <a href="/service-details">
-                        <span className="number">03</span> Technical SEO
-                      </a>
-                    </h4>
-                    <a href="/service-details" className="arrow-icon">
-                      <i className="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-                <div className="service-block-two">
-                  <div className="inner-box" data-index="4">
-                    <h4 className="title">
-                      <a href="/service-details">
-                        <span className="number">04</span> Content Marketing
-                      </a>
-                    </h4>
-                    <a href="/service-details" className="arrow-icon">
-                      <i className="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-                <div className="service-block-two">
-                  <div className="inner-box" data-index="5">
-                    <h4 className="title">
-                      <a href="/service-details">
-                        <span className="number">05</span> Link Building
-                      </a>
-                    </h4>
-                    <a href="/service-details" className="arrow-icon">
-                      <i className="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
+                ))}
               </div>
               <div className="col-xl-6 col-lg-6 wow fadeInUp" data-wow-delay=".5s">
                 <div className="service-hover-image">
-                  <div className="image-box active" data-index="1">
-                    <div className="image">
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                    </div>
-                    <div className="content-box">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using
+                  {SEO_SERVICES.map((item, i) => {
+                    const image = workImage(item.visual, '536x630');
+                    return (
+                      <div className={i === 0 ? 'image-box active' : 'image-box'} data-index={i + 1} key={item.number}>
+                        <div className="image">
+                          <img src={image} alt={item.title} className="hover-img" />
+                          <img src={image} alt="" className="hover-img" />
+                        </div>
+                        <div className="content-box">
+                          <div className="text">{item.text}</div>
+                          <a href={item.href} className="link-btn">
+                            {item.cta}
+                            <svg width="19" height="16" viewBox="0 0 19 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M0 8.00008L15 8.00008M18.3361 8.01939C15.2241 7.82927 9 9.16017 9 16.0048M18.3361 7.98545C15.2241 8.17558 9 6.84467 9 0" stroke="#8B5CF6" strokeWidth="1.5" />
+                            </svg>
+                          </a>
+                        </div>
                       </div>
-                      <a href="/service-details" className="link-btn">
-                        View Details
-                        <svg width="19" height="16" viewBox="0 0 19 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M0 8.00008L15 8.00008M18.3361 8.01939C15.2241 7.82927 9 9.16017 9 16.0048M18.3361 7.98545C15.2241 8.17558 9 6.84467 9 0" stroke="#8B5CF6" strokeWidth="1.5" />
-                        </svg>
-                      </a>
-                    </div>
-                  </div>
-                  <div className="image-box" data-index="2">
-                    <div className="image">
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                    </div>
-                    <div className="content-box">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using
-                      </div>
-                      <a href="/service-details" className="link-btn">
-                        View Details
-                        <svg width="19" height="16" viewBox="0 0 19 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M0 8.00008L15 8.00008M18.3361 8.01939C15.2241 7.82927 9 9.16017 9 16.0048M18.3361 7.98545C15.2241 8.17558 9 6.84467 9 0" stroke="#8B5CF6" strokeWidth="1.5" />
-                        </svg>
-                      </a>
-                    </div>
-                  </div>
-                  <div className="image-box" data-index="3">
-                    <div className="image">
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                    </div>
-                    <div className="content-box">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using
-                      </div>
-                      <a href="/service-details" className="link-btn">
-                        View Details
-                        <svg width="19" height="16" viewBox="0 0 19 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M0 8.00008L15 8.00008M18.3361 8.01939C15.2241 7.82927 9 9.16017 9 16.0048M18.3361 7.98545C15.2241 8.17558 9 6.84467 9 0" stroke="#8B5CF6" strokeWidth="1.5" />
-                        </svg>
-                      </a>
-                    </div>
-                  </div>
-                  <div className="image-box" data-index="4">
-                    <div className="image">
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                    </div>
-                    <div className="content-box">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using
-                      </div>
-                      <a href="/service-details" className="link-btn">
-                        View Details
-                        <svg width="19" height="16" viewBox="0 0 19 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M0 8.00008L15 8.00008M18.3361 8.01939C15.2241 7.82927 9 9.16017 9 16.0048M18.3361 7.98545C15.2241 8.17558 9 6.84467 9 0" stroke="#8B5CF6" strokeWidth="1.5" />
-                        </svg>
-                      </a>
-                    </div>
-                  </div>
-                  <div className="image-box" data-index="5">
-                    <div className="image">
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                      <img src="/images/resource/service-2-1.jpg" alt="" className="hover-img" />
-                    </div>
-                    <div className="content-box">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using
-                      </div>
-                      <a href="/service-details" className="link-btn">
-                        View Details
-                        <svg width="19" height="16" viewBox="0 0 19 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M0 8.00008L15 8.00008M18.3361 8.01939C15.2241 7.82927 9 9.16017 9 16.0048M18.3361 7.98545C15.2241 8.17558 9 6.84467 9 0" stroke="#8B5CF6" strokeWidth="1.5" />
-                        </svg>
-                      </a>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -284,64 +296,32 @@ export default function Page() {
           <div className="sec-title text-center">
             <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
               <img src="/images/icons/star.png" alt="img" />
-              Case Study
+              Our Work
             </span>
             <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-              We Have Completed 1030+ <br /> <span>Awards Winning Projects</span>
+              Real Work for <br /> <span>Real Brands in Oman</span>
             </h2>
           </div>
           <div className="des-portfolio-wrap">
-            <div className="project-block-two des-portfolio-panel">
-              <div className="inner-block">
-                <div className="image-block">
-                  <img src="/images/resource/project2-1.jpg" alt="" />
-                </div>
-                <div className="content-block">
-                  <h4 className="title">
-                    <a href="/portfolio-details">E-Commerce SEO Growth Campaign</a>
-                  </h4>
-                  <div className="tag-items">
-                    <a href="/portfolio" className="tag-text">Graphic</a>
-                    <span className="dot"></span>
-                    <a href="/portfolio" className="tag-text">Web Design</a>
+            {SEO_WORK.map((item) => (
+              <div className="project-block-two des-portfolio-panel" key={item.slug}>
+                <div className="inner-block">
+                  <div className="image-block">
+                    <img src={workImage(item.visual, '1320x550')} alt={`${item.title}: ${item.client}`} />
+                  </div>
+                  <div className="content-block">
+                    <h4 className="title">
+                      <a href={ROUTES.portfolio}>{item.title}</a>
+                    </h4>
+                    <div className="tag-items">
+                      <a href={ROUTES.portfolio} className="tag-text">{item.tags[0]}</a>
+                      <span className="dot"></span>
+                      <a href={ROUTES.portfolio} className="tag-text">{item.tags[1]}</a>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div className="project-block-two des-portfolio-panel">
-              <div className="inner-block">
-                <div className="image-block">
-                  <img src="/images/resource/project2-2.jpg" alt="" />
-                </div>
-                <div className="content-block">
-                  <h4 className="title">
-                    <a href="/portfolio-details">Local Business SEO Domination</a>
-                  </h4>
-                  <div className="tag-items">
-                    <a href="/portfolio" className="tag-text">Graphic</a>
-                    <span className="dot"></span>
-                    <a href="/portfolio" className="tag-text">Web Design</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="project-block-two des-portfolio-panel">
-              <div className="inner-block">
-                <div className="image-block">
-                  <img src="/images/resource/project2-3.jpg" alt="" />
-                </div>
-                <div className="content-block">
-                  <h4 className="title">
-                    <a href="/portfolio-details">SaaS SEO Authority Build</a>
-                  </h4>
-                  <div className="tag-items">
-                    <a href="/portfolio" className="tag-text">Graphic</a>
-                    <span className="dot"></span>
-                    <a href="/portfolio" className="tag-text">Web Design</a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -364,89 +344,47 @@ export default function Page() {
                     Working Process
                   </span>
                   <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                    Shaping The Future Through
-                    <span className="d-md-block">Step-by-Step Innovation</span>
+                    A Clear Plan for Search,
+                    <span className="d-md-block">One Step at a Time</span>
                   </h2>
                 </div>
               </div>
             </div>
             <div className="line"></div>
             <div className="row">
-              <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
-                <div className="working-block-two">
-                  <div className="step-btn">
-                    Step 01
-                  </div>
-                  <div className="inner-block">
-                    <div className="icon-box">
-                      <img src="/images/icons/process-icon-2-1.png" alt="" />
+              {SEO_PROCESS.map((step, i) => (
+                <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay={DELAYS[i % DELAYS.length]} key={step.step}>
+                  <div className="working-block-two">
+                    <div className="step-btn">
+                      {step.step}
                     </div>
-                    <div className="dot"></div>
-                    <h4 className="title">
-                      Research & Audit
-                    </h4>
-                    <div className="text">
-                      It is a long established fact that a reader will be distracted by the readable content of a page when
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
-                <div className="working-block-two">
-                  <div className="step-btn">
-                    Step 02
-                  </div>
-                  <div className="inner-block">
-                    <div className="icon-box">
-                      <img src="/images/icons/process-icon-2-1.png" alt="" />
-                    </div>
-                    <div className="dot"></div>
-                    <h4 className="title">
-                      Strategy Planning
-                    </h4>
-                    <div className="text">
-                      It is a long established fact that a reader will be distracted by the readable content of a page when
+                    <div className="inner-block">
+                      <div className="icon-box">
+                        <img src="/images/icons/process-icon-2-1.png" alt="" />
+                      </div>
+                      <div className="dot"></div>
+                      <h4 className="title">
+                        {step.title}
+                      </h4>
+                      <div className="text">
+                        {step.text}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".7s">
-                <div className="working-block-two">
-                  <div className="step-btn">
-                    Step 03
-                  </div>
-                  <div className="inner-block">
-                    <div className="icon-box">
-                      <img src="/images/icons/process-icon-2-1.png" alt="" />
-                    </div>
-                    <div className="dot"></div>
-                    <h4 className="title">
-                      Implementation
-                    </h4>
-                    <div className="text">
-                      It is a long established fact that a reader will be distracted by the readable content of a page when
-                    </div>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
             <div className="how-it-client-wrapper wow fadeInUp" data-wow-delay=".3s">
               <div className="client-info">
-                <div className="client-image">
-                  <img src="/images/resource/client2-2.jpg" alt="img" className="icon-1" />
-                  <img src="/images/resource/client2-3.jpg" alt="img" className="icon-2" />
-                  <img src="/images/resource/client2-4.jpg" alt="img" className="icon-3" />
-                  <img src="/images/resource/client2-5.jpg" alt="img" className="icon-4" />
-                </div>
                 <h5 className="info-title">
-                  Turn Search Traffic Into Measurable Business Growth
+                  Good work deserves to be found. Let&rsquo;s see where your site stands today.
                 </h5>
               </div>
               <div className="clieng-btn">
                 <div className="floower-shape">
                   <img src="/images/resource/shape-2-1.png" alt="" />
                 </div>
-                <a href="/contact" className="btn-style-one">
+                <a href={ROUTES.contact} className="btn-style-one">
                   <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
                   <span className="btn-title">Get in Touch</span>
                   <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
@@ -465,13 +403,13 @@ export default function Page() {
               <div className="feature-box-style1 style-2">
                 <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
                   <img src="/images/icons/star.png" alt="img" />
-                  Feature
+                  What You Get
                 </span>
                 <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                  Advanced SEO Capabilities Built to Ignite <span>Sustainable Growth</span>
+                  Local Search for Oman Businesses, Built for <span>Steady Growth</span>
                 </h2>
                 <div className="feature-button">
-                  <a href="/contact" className="btn-style-one mt-0 wow fadeInUp" data-wow-delay=".8s">
+                  <a href={ROUTES.contact} className="btn-style-one mt-0 wow fadeInUp" data-wow-delay=".8s">
                     <span className="btn-arrow-left"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
                     <span className="btn-title">Get in Touch</span>
                     <span className="btn-arrow-right"> <img src="/images/icons/right-arrow-1-2.png" alt="" /> </span>
@@ -482,15 +420,15 @@ export default function Page() {
             <div className="col-xl-6 col-lg-6 wow fadeInUp" data-wow-delay=".4s">
               <div className="feature-box-style2 style-2">
                 <div className="image">
-                  <img src="/images/resource/object4.png" alt="img" />
+                  <img src="/images/resource/object4.png" alt="" />
                 </div>
                 <div className="content">
                   <h4 className="title font-weight-500">
-                    Market & Competitor
-                    <span className="d-block">Research</span>
+                    Keyword Research
+                    <span className="d-block">in Arabic and English</span>
                   </h4>
                   <div className="text">
-                    It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
+                    We find the words people in Oman actually type, in both languages, and build your pages around them. No guessing, no keyword stuffing.
                   </div>
                 </div>
               </div>
@@ -499,17 +437,17 @@ export default function Page() {
               <div className="feature-box-style3 style-2 fix">
                 <div className="row align-items-center">
                   <div className="col-md-6 d-none d-xl-block">
-                    <div className="image2">
-                      <img src="/images/resource/robot2-1.png" alt="" />
+                    <div className="image2 ja-feature-photo">
+                      <img src={workImage('social-media', '342x476')} alt="Content planned and produced by Just Advertise" />
                     </div>
                   </div>
                   <div className="col-xl-6">
                     <div className="content content-style-2">
                       <h4 className="title font-weight-500 split-text split-in-right">
-                        Fast SEO Implementation Ai
+                        Content That Ranks and Reads Well
                       </h4>
                       <div className="text wow fadeInUp" data-wow-delay=".3s">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using
+                        Pages and articles that answer real questions from real customers. Written for people first, with search engines kept in mind from the first line.
                       </div>
                     </div>
                   </div>
@@ -519,14 +457,14 @@ export default function Page() {
             <div className="col-xl-4 col-lg-5 wow fadeInUp" data-wow-delay=".6s">
               <div className="feature-box-style4">
                 <div className="image">
-                  <img src="/images/resource/object5.png" alt="img" />
+                  <img src="/images/resource/object5.png" alt="" />
                 </div>
                 <div className="content">
                   <h4 className="title">
-                    Fast Project Turnaround
+                    Reporting in Plain Words
                   </h4>
                   <div className="text">
-                    It is a long established fact that a reader will be distracted by the readable
+                    A monthly look at what people searched, how your pages did and what comes next.
                   </div>
                 </div>
               </div>
@@ -559,99 +497,39 @@ export default function Page() {
                     Faqs
                   </span>
                   <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                    Have Questions in Your Mind? <br />
-                    <span> Get the Answers Now</span>
+                    Questions About Search? <br />
+                    <span> Straight Answers Here</span>
                   </h2>
                 </div>
               </div>
             </div>
             <div className="row justify-content-center">
               <div className="col-lg-10 wow fadeInUp" data-wow-delay=".3s">
-                <div className="faq-block-two">
-                  <div className="title-box">
-                    <div className="content">
-                      <span className="number">01</span>
-                      <div className="line"></div>
-                      <h5 className="title">What services does your digital agency offer?</h5>
+                {SEO_FAQS.map((faq, i) => (
+                  <div className={i === 0 ? 'faq-block-two active' : 'faq-block-two'} key={faq.question}>
+                    <div className="title-box">
+                      <div className="content">
+                        <span className="number">{String(i + 1).padStart(2, '0')}</span>
+                        <div className="line"></div>
+                        <h5 className="title">{faq.question}</h5>
+                      </div>
+                      <span className="icon"><i className="fa-sharp fa-solid fa-plus"></i></span>
                     </div>
-                    <span className="icon"><i className="fa-sharp fa-solid fa-plus"></i></span>
-                  </div>
-                  <div className="content-box">
-                    <div className="inner">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a moreIt is
+                    <div className={i === 0 ? 'content-box show' : 'content-box'}>
+                      <div className="inner">
+                        <div className="text">
+                          {faq.answer}
+                          {faq.example && (
+                            <>
+                              {' '}One customer types &ldquo;{faq.example.en}&rdquo;. Another types{' '}
+                              <span className="ja-ar" lang="ar">{faq.example.ar}</span>. Both should find you.
+                            </>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                <div className="faq-block-two">
-                  <div className="title-box">
-                    <div className="content">
-                      <span className="number">02</span>
-                      <div className="line"></div>
-                      <h5 className="title">How do you approach a new project?</h5>
-                    </div>
-                    <span className="icon"><i className="fa-sharp fa-solid fa-plus"></i></span>
-                  </div>
-                  <div className="content-box">
-                    <div className="inner">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a moreIt is
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="faq-block-two active">
-                  <div className="title-box">
-                    <div className="content">
-                      <span className="number">03</span>
-                      <div className="line"></div>
-                      <h5 className="title">Do you provide updates on how donations are being used?</h5>
-                    </div>
-                    <span className="icon"><i className="fa-sharp fa-solid fa-plus"></i></span>
-                  </div>
-                  <div className="content-box show">
-                    <div className="inner">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a moreIt is
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="faq-block-two">
-                  <div className="title-box">
-                    <div className="content">
-                      <span className="number">04</span>
-                      <div className="line"></div>
-                      <h5 className="title">What industries do you specialize in?</h5>
-                    </div>
-                    <span className="icon"><i className="fa-sharp fa-solid fa-plus"></i></span>
-                  </div>
-                  <div className="content-box">
-                    <div className="inner">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a moreIt is
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="faq-block-two">
-                  <div className="title-box">
-                    <div className="content">
-                      <span className="number">05</span>
-                      <div className="line"></div>
-                      <h5 className="title">What is your pricing model or cost structure?</h5>
-                    </div>
-                    <span className="icon"><i className="fa-sharp fa-solid fa-plus"></i></span>
-                  </div>
-                  <div className="content-box">
-                    <div className="inner">
-                      <div className="text">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a moreIt is
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -666,229 +544,112 @@ export default function Page() {
               <div className="sec-title text-center">
                 <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
                   <img src="/images/icons/star.png" alt="img" />
-                  Our Pricing Plan
+                  How We Work Together
                 </span>
                 <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                  Select a Plan According <br />
-                  <span> To Your Requirements</span>
+                  Pick the Way of Working <br />
+                  <span> That Fits Your Business</span>
                 </h2>
               </div>
             </div>
           </div>
           <div className="row">
-            <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
-              <div className="pricing-block">
-                <div className="inner-box">
-                  <div className="pricing-header">
-                    <h6 className="sub-title">
-                      Starter Plan
-                    </h6>
-                    <h2 className="price">
-                      <sup>$</sup>
-                      399
-                      <sub>/ Monthly</sub>
-                    </h2>
-                    <div className="pricing-flower">
-                      <img src="/images/icons/pricing-flower-2-1.png" alt="" />
+            {ENGAGEMENTS.map((plan, i) => (
+              <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay={DELAYS[i % DELAYS.length]} key={plan.name}>
+                <div className={plan.badge ? 'pricing-block style-2' : 'pricing-block'}>
+                  <div className="inner-box">
+                    {plan.badge && <div className="recommend">{plan.badge}</div>}
+                    <div className="pricing-header">
+                      <h6 className="sub-title">
+                        {plan.name}
+                      </h6>
+                      <h2 className="price ja-plan-summary">
+                        {plan.summary}
+                      </h2>
+                      <p className="ja-plan-best">Best for: {plan.bestFor}</p>
+                      <div className="pricing-flower">
+                        <img src="/images/icons/pricing-flower-2-1.png" alt="" />
+                      </div>
                     </div>
-                  </div>
-                  <ul className="pricing-list">
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Full Website SEO Audit</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Keyword Research & Targeting</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Market & Industry Research</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />SEO Strategy Development</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Monthly Health Reports</li>
-                  </ul>
-                  <div className="pricing-button">
-                    <a href="/contact" className="pricing-btn">
-                      Get Started
-                    </a>
+                    <ul className="pricing-list">
+                      {plan.includes.map((line) => (
+                        <li key={line}><img src="/images/icons/check-2-1.png" alt="" />{line}</li>
+                      ))}
+                    </ul>
+                    <div className="pricing-button">
+                      <a href={ROUTES.contact} className="pricing-btn">
+                        Get a quote
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
-              <div className="pricing-block style-2">
-                <div className="inner-box">
-                  <div className="recommend">Recommended</div>
-                  <div className="pricing-header">
-                    <h6 className="sub-title">
-                      Professional Plan
-                    </h6>
-                    <h2 className="price">
-                      <sup>$</sup>
-                      660
-                      <sub>/ Monthly</sub>
-                    </h2>
-                    <div className="pricing-flower">
-                      <img src="/images/icons/pricing-flower-2-1.png" alt="" />
-                    </div>
-                  </div>
-                  <ul className="pricing-list">
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Full Website SEO Audit</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Keyword Research & Targeting</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Market & Industry Research</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />SEO Strategy Development</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Monthly Health Reports</li>
-                  </ul>
-                  <div className="pricing-button">
-                    <a href="/contact" className="pricing-btn">
-                      Get Started
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".7s">
-              <div className="pricing-block">
-                <div className="inner-box">
-                  <div className="pricing-header">
-                    <h6 className="sub-title">
-                      Enterprise Plan
-                    </h6>
-                    <h2 className="price">
-                      <sup>$</sup>
-                      990
-                      <sub>/ Monthly</sub>
-                    </h2>
-                    <div className="pricing-flower">
-                      <img src="/images/icons/pricing-flower-2-1.png" alt="" />
-                    </div>
-                  </div>
-                  <ul className="pricing-list">
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Full Website SEO Audit</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Keyword Research & Targeting</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Market & Industry Research</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />SEO Strategy Development</li>
-                    <li><img src="/images/icons/check-2-1.png" alt="" />Monthly Health Reports</li>
-                  </ul>
-                  <div className="pricing-button">
-                    <a href="/contact" className="pricing-btn">
-                      Get Started
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonial Section Start */}
-      <section className="testimonial-section-2">
-        <div className="testimonial-inner-2 section-padding bg-cover" style={{ backgroundImage: "url(/images/background/testimonial-bg-2-1.jpg)" }}>
-          <div className="container">
-            <div className="row justify-content-center">
-              <div className="col-xxl-6 col-xl-7 col-lg-8">
-                <div className="sec-title text-center mb-30">
-                  <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
-                    <img src="/images/icons/star.png" alt="img" />
-                    Testimonial
-                  </span>
-                  <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                    The Best Customers Says <span>About Our Action</span>
-                  </h2>
-                </div>
-              </div>
-            </div>
-            <div className="row justify-content-center align-items-center">
-              <div className="col-xl-2 d-none d-xl-block">
-                <button className="array-prev"><i className="fas fa-long-arrow-left"></i></button>
-              </div>
-              <div className="col-xl-8">
-                <div className="swiper testimonial-slider-2">
-                  <div className="swiper-wrapper">
-                    <div className="swiper-slide">
-                      <div className="testimonial-block-two">
-                        <div className="inner-box">
-                          <div className="quote-icon">
-                            <img src="/images/icons/quote-icon-2-1.png" alt="" />
-                          </div>
-                          <div className="text">
-                            From our very first visit, we knew this property was something special. The layout is spacious, the natural light fills every room, and the neighborhood feels both peaceful and well-connected. The entire buying process was smooth and transparent, and every detail was handled with care. We couldn’t be happier with our decision—this truly feels like home for our family.
-                          </div>
-                          <div className="author-info">
-                            <div className="thumb"><img src="/images/resource/client2-1.jpg" alt="" /></div>
-                            <div className="info">
-                              <h6 className="name">Amanda Lee</h6>
-                              <div className="designation">CEO, Edigital</div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="swiper-slide">
-                      <div className="testimonial-block-two">
-                        <div className="inner-box">
-                          <div className="quote-icon">
-                            <img src="/images/icons/quote-icon-2-1.png" alt="" />
-                          </div>
-                          <div className="text">
-                            From our very first visit, we knew this property was something special. The layout is spacious, the natural light fills every room, and the neighborhood feels both peaceful and well-connected. The entire buying process was smooth and transparent, and every detail was handled with care. We couldn’t be happier with our decision—this truly feels like home for our family.
-                          </div>
-                          <div className="author-info">
-                            <div className="thumb"><img src="/images/resource/client2-1.jpg" alt="" /></div>
-                            <div className="info">
-                              <h6 className="name">Amanda Lee</h6>
-                              <div className="designation">CEO, Edigital</div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="swiper-slide">
-                      <div className="testimonial-block-two">
-                        <div className="inner-box">
-                          <div className="quote-icon">
-                            <img src="/images/icons/quote-icon-2-1.png" alt="" />
-                          </div>
-                          <div className="text">
-                            From our very first visit, we knew this property was something special. The layout is spacious, the natural light fills every room, and the neighborhood feels both peaceful and well-connected. The entire buying process was smooth and transparent, and every detail was handled with care. We couldn’t be happier with our decision—this truly feels like home for our family.
-                          </div>
-                          <div className="author-info">
-                            <div className="thumb"><img src="/images/resource/client2-1.jpg" alt="" /></div>
-                            <div className="info">
-                              <h6 className="name">Amanda Lee</h6>
-                              <div className="designation">CEO, Edigital</div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="swiper-slide">
-                      <div className="testimonial-block-two">
-                        <div className="inner-box">
-                          <div className="quote-icon">
-                            <img src="/images/icons/quote-icon-2-1.png" alt="" />
-                          </div>
-                          <div className="text">
-                            From our very first visit, we knew this property was something special. The layout is spacious, the natural light fills every room, and the neighborhood feels both peaceful and well-connected. The entire buying process was smooth and transparent, and every detail was handled with care. We couldn’t be happier with our decision—this truly feels like home for our family.
-                          </div>
-                          <div className="author-info">
-                            <div className="thumb"><img src="/images/resource/client2-1.jpg" alt="" /></div>
-                            <div className="info">
-                              <h6 className="name">Amanda Lee</h6>
-                              <div className="designation">CEO, Edigital</div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="swiper-dot text-center mt-5">
-                    <div className="dot"></div>
+      {/* Testimonial Section Start: renders only once real client quotes exist */}
+      {TESTIMONIALS.length > 0 && (
+        <section className="testimonial-section-2">
+          <div className="testimonial-inner-2 section-padding bg-cover" style={{ backgroundImage: "url(/images/background/testimonial-bg-2-1.jpg)" }}>
+            <div className="container">
+              <div className="row justify-content-center">
+                <div className="col-xxl-6 col-xl-7 col-lg-8">
+                  <div className="sec-title text-center mb-30">
+                    <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
+                      <img src="/images/icons/star.png" alt="img" />
+                      Testimonial
+                    </span>
+                    <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
+                      What Our Clients <span>Say About Us</span>
+                    </h2>
                   </div>
                 </div>
               </div>
-              <div className="col-xl-2 text-end d-none d-xl-block">
-                <button className="array-next"><i className="fas fa-long-arrow-right"></i></button>
+              <div className="row justify-content-center align-items-center">
+                <div className="col-xl-2 d-none d-xl-block">
+                  <button className="array-prev" aria-label="Previous"><i className="fas fa-long-arrow-left"></i></button>
+                </div>
+                <div className="col-xl-8">
+                  <div className="swiper testimonial-slider-2">
+                    <div className="swiper-wrapper">
+                      {TESTIMONIALS.map((testimonial) => (
+                        <div className="swiper-slide" key={testimonial.name}>
+                          <div className="testimonial-block-two">
+                            <div className="inner-box">
+                              <div className="quote-icon">
+                                <img src="/images/icons/quote-icon-2-1.png" alt="" />
+                              </div>
+                              <div className="text">
+                                {testimonial.quote}
+                              </div>
+                              <div className="author-info">
+                                <div className="info">
+                                  <h6 className="name">{testimonial.name}</h6>
+                                  <div className="designation">{testimonial.title}</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="swiper-dot text-center mt-5">
+                      <div className="dot"></div>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-xl-2 text-end d-none d-xl-block">
+                  <button className="array-next" aria-label="Next"><i className="fas fa-long-arrow-right"></i></button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Award Section Start */}
+      {/* Industries Section Start (the template's award list, made truthful) */}
       <section className="award-section-2 section-padding">
         <div className="award-light">
           <img src="/images/icons/award-light-2-1.png" alt="" />
@@ -902,246 +663,50 @@ export default function Page() {
               <div className="col-xl-6 col-lg-8">
                 <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
                   <img src="/images/icons/star.png" alt="img" />
-                  Awards
+                  Industries
                 </span>
                 <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                  Innovation for Business
-                  <span>Growth with Just Advertise</span>
+                  Every Sector Gets
+                  <span>Searched Differently</span>
                 </h2>
               </div>
               <div className="col-xl-4">
                 <div className="text">
-                  It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum
+                  We have worked with {STATS.brands} brands in Oman, from restaurants to law firms. People look for each one in their own way, so a keyword plan is never copy and paste.
                 </div>
               </div>
             </div>
           </div>
           <div className="row">
             <div className="col-xl-3 col-lg-4 wow fadeInUp" data-wow-delay=".3s">
-              <div className="award-image1">
-                <img src="/images/icons/awards.png" alt="" />
+              <div className="award-image1 ja-rounded-photo">
+                <img src={workImage('photography', '281x508')} alt="Food, lifestyle and event photography by Just Advertise" />
               </div>
             </div>
             <div className="col-xl-9 col-lg-8 mt-4 mt-lg-0 wow fadeInUp" data-wow-delay=".5s">
               <div className="award-block-two">
-                <div className="list-item">
-                  <div className="content-box">
-                    <div className="title-box">
-                      <div className="year">
-                        2026
+                {SECTORS.map((sector, i) => (
+                  <div className="list-item" key={sector}>
+                    <div className="content-box">
+                      <div className="title-box">
+                        <div className="year">
+                          {String(i + 1).padStart(2, '0')}
+                        </div>
+                        <h5 className="title">
+                          {sector}
+                        </h5>
                       </div>
-                      <h5 className="title">
-                        Best SEO Agency
-                      </h5>
-                    </div>
-                    <div className="right-text">
-                      <div className="text">
-                        Excellence
+                      <div className="right-text">
+                        <div className="text">
+                          {SECTOR_SEARCHES[sector]}
+                        </div>
+                        <a href={ROUTES.portfolio} className="arrow-icon" aria-label={`See our work in ${sector}`}>
+                          <img src="/images/icons/arrow.png" alt="" />
+                        </a>
                       </div>
-                      <a href="/about" className="arrow-icon">
-                        <img src="/images/icons/arrow.png" alt="" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <div className="list-item">
-                  <div className="content-box">
-                    <div className="title-box">
-                      <div className="year">
-                        2024
-                      </div>
-                      <h5 className="title">
-                        Excellence in Technical SEO
-                      </h5>
-                    </div>
-                    <div className="right-text">
-                      <div className="text">
-                        Innovation
-                      </div>
-                      <a href="/about" className="arrow-icon">
-                        <img src="/images/icons/arrow.png" alt="" />
-                      </a>
                     </div>
                   </div>
-                </div>
-                <div className="list-item">
-                  <div className="content-box">
-                    <div className="title-box">
-                      <div className="year">
-                        2023
-                      </div>
-                      <h5 className="title">
-                        Innovation in Search Optimization
-                      </h5>
-                    </div>
-                    <div className="right-text">
-                      <div className="text">
-                        Technical
-                      </div>
-                      <a href="/about" className="arrow-icon">
-                        <img src="/images/icons/arrow.png" alt="" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <div className="list-item">
-                  <div className="content-box">
-                    <div className="title-box">
-                      <div className="year">
-                        2022
-                      </div>
-                      <h5 className="title">
-                        Client Satisfaction Award
-                      </h5>
-                    </div>
-                    <div className="right-text">
-                      <div className="text">
-                        Trusted
-                      </div>
-                      <a href="/about" className="arrow-icon">
-                        <img src="/images/icons/arrow.png" alt="" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <div className="list-item">
-                  <div className="content-box">
-                    <div className="title-box">
-                      <div className="year">
-                        2021
-                      </div>
-                      <h5 className="title">
-                        Best SEO Agency
-                      </h5>
-                    </div>
-                    <div className="right-text">
-                      <div className="text">
-                        Industry
-                      </div>
-                      <a href="/about" className="arrow-icon">
-                        <img src="/images/icons/arrow.png" alt="" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Team Section Start */}
-      <section className="team-section-2 scale-up-img">
-        <div className="team-light d-none d-xxl-block">
-          <img src="/images/icons/team-light-2-1.png" alt="" />
-        </div>
-        <div className="team-vec tm-gsap-animate-circle d-none d-xxl-block">
-          <img src="/images/icons/team-vec-2-1.png" alt="" />
-        </div>
-        <div className="team-inner-2 section-padding pb-0 bg-cover" style={{ backgroundImage: "url('/images/background/team-bg-2-1.jpg')" }}>
-          <div className="container">
-            <div className="row justify-content-center">
-              <div className="col-xl-6 col-lg-8">
-                <div className="sec-title text-center">
-                  <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
-                    <img src="/images/icons/star.png" alt="img" />
-                    Our Team
-                  </span>
-                  <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                    Meet Our Experienced
-                    <span>Team People</span>
-                  </h2>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="team-outer-box">
-            <div className="team-bg-image fix">
-              <img data-speed="0.4" src="/images/resource/team-bg-image.jpg" alt="" className="scale-up" />
-            </div>
-            <div className="team-block-two">
-              <div className="inner-block style-one">
-                <div className="dot"></div>
-                <div className="author-info">
-                  <div className="inner-info">
-                    <h4 className="name"><a href="/team-details">Michael Turner</a></h4>
-                    <div className="designation">Furniture Craftsman</div>
-                    <ul className="social-info">
-                      <li><a href="#"><i className="fa-brands fa-facebook-f"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-twitter"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-instagram"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-youtube"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="team-block-two">
-              <div className="inner-block style-two">
-                <div className="dot"></div>
-                <div className="author-info">
-                  <div className="inner-info">
-                    <h4 className="name"><a href="/team-details">Michael Turner</a></h4>
-                    <div className="designation">Furniture Craftsman</div>
-                    <ul className="social-info">
-                      <li><a href="#"><i className="fa-brands fa-facebook-f"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-twitter"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-instagram"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-youtube"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="team-block-two">
-              <div className="inner-block style-three">
-                <div className="dot"></div>
-                <div className="author-info">
-                  <div className="inner-info">
-                    <h4 className="name"><a href="/team-details">Michael Turner</a></h4>
-                    <div className="designation">Furniture Craftsman</div>
-                    <ul className="social-info">
-                      <li><a href="#"><i className="fa-brands fa-facebook-f"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-twitter"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-instagram"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-youtube"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="team-block-two">
-              <div className="inner-block style-four">
-                <div className="dot"></div>
-                <div className="author-info">
-                  <div className="inner-info">
-                    <h4 className="name"><a href="/team-details">Michael Turner</a></h4>
-                    <div className="designation">Furniture Craftsman</div>
-                    <ul className="social-info">
-                      <li><a href="#"><i className="fa-brands fa-facebook-f"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-twitter"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-instagram"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-youtube"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="team-block-two">
-              <div className="inner-block style-five">
-                <div className="dot"></div>
-                <div className="author-info">
-                  <div className="inner-info">
-                    <h4 className="name"><a href="/team-details">Michael Turner</a></h4>
-                    <div className="designation">Furniture Craftsman</div>
-                    <ul className="social-info">
-                      <li><a href="#"><i className="fa-brands fa-facebook-f"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-twitter"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-instagram"></i></a></li>
-                      <li><a href="#"><i className="fa-brands fa-youtube"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -1156,93 +721,16 @@ export default function Page() {
               <div className="sec-title text-center">
                 <span className="sub-title tm-sub-tilte tm-sub-anim tx-subTitle">
                   <img src="/images/icons/star.png" alt="img" />
-                  Our Blog
+                  Insights
                 </span>
                 <h2 className="title tx-title sec_title  tm-itm-title tm-itm-anim">
-                  Check Out Latest News
-                  <span>Update & Articles</span>
+                  Ideas for Brands That
+                  <span>Want to Be Noticed</span>
                 </h2>
               </div>
             </div>
           </div>
-          <div className="row">
-            <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
-              <div className="blog-box">
-                <div className="inner-box">
-                  <div className="image-box">
-                    <img src="/images/resource/news-1-1.jpg" alt="" />
-                    <img src="/images/resource/news-1-1.jpg" alt="" />
-                    <div className="num">20</div>
-                  </div>
-                  <div className="content-box">
-                    <a href="/insights/details" className="post-text">Digital Agency</a>
-                    <h4 className="title">
-                      <a href="/insights/details">
-                        Why Your Brand Needs a Strong Online Presence
-                      </a>
-                    </h4>
-                    <a href="/insights/details" className="arrow-link">
-                      Read More
-                      <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0 5.60006L10.5 5.60006M12.8353 5.61358C10.6569 5.48049 6.3 6.41212 6.3 11.2034M12.8353 5.58981C10.6569 5.7229 6.3 4.79127 6.3 0" stroke="white" strokeWidth="1.5" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
-              <div className="blog-box">
-                <div className="inner-box">
-                  <div className="image-box">
-                    <img src="/images/resource/news-1-2.jpg" alt="" />
-                    <img src="/images/resource/news-1-2.jpg" alt="" />
-                    <div className="num">05</div>
-                  </div>
-                  <div className="content-box">
-                    <a href="/insights/details" className="post-text">Digital Agency</a>
-                    <h4 className="title">
-                      <a href="/insights/details">
-                        Designing User Experiences That Actually Convert
-                      </a>
-                    </h4>
-                    <a href="/insights/details" className="arrow-link">
-                      Read More
-                      <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0 5.60006L10.5 5.60006M12.8353 5.61358C10.6569 5.48049 6.3 6.41212 6.3 11.2034M12.8353 5.58981C10.6569 5.7229 6.3 4.79127 6.3 0" stroke="white" strokeWidth="1.5" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".7s">
-              <div className="blog-box">
-                <div className="inner-box">
-                  <div className="image-box">
-                    <img src="/images/resource/news-1-3.jpg" alt="" />
-                    <img src="/images/resource/news-1-3.jpg" alt="" />
-                    <div className="num">08</div>
-                  </div>
-                  <div className="content-box">
-                    <a href="/insights/details" className="post-text">Digital Agency</a>
-                    <h4 className="title">
-                      <a href="/insights/details">
-                        Brand Identity Essentials
-                        for Digital Businesses
-                      </a>
-                    </h4>
-                    <a href="/insights/details" className="arrow-link">
-                      Read More
-                      <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0 5.60006L10.5 5.60006M12.8353 5.61358C10.6569 5.48049 6.3 6.41212 6.3 11.2034M12.8353 5.58981C10.6569 5.7229 6.3 4.79127 6.3 0" stroke="white" strokeWidth="1.5" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <InsightCards />
         </div>
       </section>
     </SiteShell>

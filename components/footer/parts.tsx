@@ -1,4 +1,6 @@
 import { ROUTES } from '@/lib/routes';
+import { SITE } from '@/lib/data/site';
+import { SERVICES, serviceHref } from '@/lib/data/services';
 
 /**
  * Footer building blocks shared across all three footer templates
@@ -13,15 +15,13 @@ export function QuickLinksList() {
         <a href={ROUTES.about}>About Us</a>
       </li>
       <li>
-        <a href={ROUTES.team}>Our Team</a>
+        <a href={ROUTES.portfolio}>Our Work</a>
       </li>
       <li>
-        <a href={ROUTES.portfolio}>
-          Our <br /> Portfolio
-        </a>
+        <a href={ROUTES.pricing}>How We Work</a>
       </li>
       <li>
-        <a href={ROUTES.contact}>Careers</a>
+        <a href={ROUTES.insights}>Insights</a>
       </li>
       <li>
         <a href={ROUTES.contact}>Contact Us</a>
@@ -33,24 +33,11 @@ export function QuickLinksList() {
 export function SolutionsList() {
   return (
     <ul className="user-links">
-      <li>
-        <a href={ROUTES.serviceDetails}>Web Development</a>
-      </li>
-      <li>
-        <a href={ROUTES.serviceDetails}>UI/UX Design </a>
-      </li>
-      <li>
-        <a href={ROUTES.serviceDetails}>Mobile Application</a>
-      </li>
-      <li>
-        <a href={ROUTES.serviceDetails}>Cloud Service</a>
-      </li>
-      <li>
-        <a href={ROUTES.serviceDetails}>Web Development</a>
-      </li>
-      <li>
-        <a href={ROUTES.serviceDetails}>Cyber Security </a>
-      </li>
+      {SERVICES.map((service) => (
+        <li key={service.slug}>
+          <a href={serviceHref(service)}>{service.title}</a>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -59,50 +46,39 @@ export function ContactList() {
   return (
     <ul className="footer-contact">
       <li>
-        <a href="tel:+01750050088">+175 005-0088</a>
+        <a href={SITE.phoneHref}>{SITE.phone}</a>
       </li>
       <li>
-        <a href="/cdn-cgi/l/email-protection#2347464e4c63465b424e534f460d404c4e">
-          <span
-            className="__cf_email__"
-            data-cfemail="b2d6d7dfddf2d7cad3dfc2ded79cd1dddf"
-          >
-            [email&#160;protected]
-          </span>
-        </a>
+        <a href={SITE.emailHref}>{SITE.email}</a>
       </li>
-      <li>1901 Thornridge Cir. Shiloh, Hawaii 81063</li>
+      <li>{SITE.location}</li>
     </ul>
   );
 }
 
-/** Logo + newsletter subscribe form used as the first widget in CTA footers. */
+/** Logo + a direct line to the agency, the first widget in CTA footers. */
 export function SubscribeWidget() {
   return (
     <div className="footer-widget-items mt-40">
       <div className="widget-head mb-20">
         <a href={ROUTES.home} className="foote-logo">
-          <img src="/images/logo/white-logo.png" alt="" />
+          <img src="/images/logo/white-logo.png" alt={SITE.name} />
         </a>
       </div>
       <div className="footer-content-2">
         <div className="footer-form">
           <h5 className="title">
-            Subscribe to receive high-potential investment properties, market
-            analysis, and expert recommendations.
+            A creative agency in Muscat. Branding, content and digital marketing
+            for brands that want to be noticed.
           </h5>
-          <form action="#">
-            <input
-              type="email"
-              name="email"
-              className="email"
-              placeholder="Your email address"
-              required
-            />
-            <button className="subscribe-btn">
-              Subscribe <img src="/images/icons/right-arrow-2-1.png" alt="" />
-            </button>
-          </form>
+          <a
+            href={SITE.whatsappHref}
+            className="ja-footer-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat on WhatsApp <img src="/images/icons/right-arrow-2-1.png" alt="" />
+          </a>
         </div>
       </div>
     </div>
@@ -114,19 +90,18 @@ export function FooterBottom() {
   return (
     <div className="footer-bottom">
       <div className="footer-bottom-wrapper wow fadeInUp" data-wow-delay=".3s">
-        <p>© Copyright 2026 Positive Minds SPC</p>
+        <p>
+          © Copyright 2026 {SITE.legalName}
+        </p>
         <div className="social-icon">
-          <a href="#">
-            <i className="fa-brands fa-x-twitter"></i> Twitter
-          </a>
-          <a href="#">
-            <i className="fa-brands fa-facebook-f"></i> Facebook
-          </a>
-          <a href="#">
-            <i className="fa-brands fa-pinterest"></i> Pinterest
-          </a>
-          <a href="#">
+          <a href={SITE.instagramHref} target="_blank" rel="noopener noreferrer">
             <i className="fa-brands fa-instagram"></i> Instagram
+          </a>
+          <a href={SITE.threadsHref} target="_blank" rel="noopener noreferrer">
+            <i className="fa-brands fa-threads"></i> Threads
+          </a>
+          <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
+            <i className="fa-brands fa-whatsapp"></i> WhatsApp
           </a>
         </div>
       </div>

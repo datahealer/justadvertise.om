@@ -1,8 +1,4 @@
-import {
-  SERVICES,
-  SERVICE_TEXT,
-  SERVICE_DETAILS_HREF,
-} from '@/lib/data/services';
+import { SERVICES, serviceHref } from '@/lib/data/services';
 
 /** Arrow icon used by every service card's "View Details" link. */
 function ArrowIcon() {
@@ -49,10 +45,10 @@ export default function ServiceCards() {
                   <img src={service.icon} alt="" />
                 </div>
                 <h4 className="title">
-                  <a href={SERVICE_DETAILS_HREF}>{service.title}</a>
+                  <a href={serviceHref(service)}>{service.title}</a>
                 </h4>
-                <div className="text">{SERVICE_TEXT}</div>
-                <a href={SERVICE_DETAILS_HREF} className="arrow-link">
+                <div className="text">{service.text}</div>
+                <a href={serviceHref(service)} className="arrow-link">
                   View Details
                   <ArrowIcon />
                 </a>

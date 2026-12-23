@@ -1,0 +1,276 @@
+/* Just Advertise additions on top of the template stylesheet. */
+
+/* Client logos are white-on-transparent 2:1 tiles. */
+.ja-brand-slider .brand-img-1 img {
+  max-height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+.ja-client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ja-client-grid li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 18px;
+  border: 1px solid var(--border-color2-rgba);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.ja-client-grid li:hover {
+  border-color: var(--theme-color1);
+  background: rgba(var(--theme-color1-rgb), 0.08);
+}
+
+.ja-client-grid img {
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  opacity: 0.85;
+}
+
+/* Service tags from the company profile (#PageCreation, #Reels, …). */
+.ja-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ja-tags li {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Arabic lines sit inside English layouts. */
+.ja-ar {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: "Geeza Pro", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Footer: WhatsApp link where the template had a newsletter form. */
+.ja-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(89, 89, 89);
+  color: #fff;
+  font-size: 16px;
+}
+
+.ja-footer-cta:hover {
+  color: var(--theme-color1);
+  border-color: var(--theme-color1);
+}
+
+/* About: "Industries we work with" (the template's award-block-two list). */
+.ja-industry-image img {
+  border-radius: 20px;
+}
+
+.ja-industries .list-item .right-text .text {
+  max-width: 300px;
+  text-align: right;
+}
+
+@media (max-width: 767.98px) {
+  .ja-industries .list-item .right-text .text {
+    max-width: none;
+    text-align: center;
+  }
+}
+
+/* How We Work: engagement cards (the template's pricing-block, without prices). */
+.ja-plans > [class*="col-"] {
+  display: flex;
+}
+
+.ja-plans .pricing-block,
+.ja-plans .pricing-block .inner-box {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.ja-plans .pricing-block .pricing-button {
+  margin-top: auto;
+}
+
+.ja-plans .pricing-block .pricing-list li {
+  align-items: flex-start;
+}
+
+.ja-plans .pricing-block .pricing-list li img {
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.ja-plan-summary {
+  margin: 0;
+  padding-right: 20px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.ja-plan-best {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ja-plan-best span {
+  color: #fff;
+}
+
+/* Work: one-line summary under each project title. */
+.ja-work-summary {
+  max-width: 560px;
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Clients: logo wall grouped by sector. */
+.ja-client-group + .ja-client-group {
+  margin-top: 60px;
+}
+
+.ja-client-group .ja-client-group-title {
+  margin-bottom: 24px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Short intro line under a centred section title. */
+.ja-lead {
+  max-width: 720px;
+  margin: 20px auto 0;
+}
+
+/* Service page: what the client gets. */
+.ja-deliverable {
+  height: calc(100% - 20px);
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border: 1px solid var(--border-color2-rgba);
+  border-radius: 14px;
+}
+
+.ja-deliverable .title {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.ja-deliverable .title i {
+  margin-right: 6px;
+  color: var(--theme-color1);
+}
+
+.ja-deliverable .text {
+  margin: 0;
+}
+
+/* Article bullet lists. */
+.ja-article-list {
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.ja-article-list li {
+  margin-bottom: 8px;
+  list-style: disc;
+}
+
+/* Engagement cards in the pricing-block markup: a summary where the price was. */
+.pricing-block .inner-box .pricing-header .price.ja-plan-summary {
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.pricing-block .inner-box .pricing-header .ja-plan-best {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1199.98px) {
+  .pricing-block .inner-box .pricing-header .price.ja-plan-summary {
+    font-size: 22px;
+  }
+}
+
+/* Work crops standing in for the template's cut-out PNGs. */
+.ja-feature-photo img {
+  display: block;
+  border-radius: 24px 24px 0 0;
+}
+
+.ja-rounded-photo img {
+  border-radius: 24px;
+}
+
+/* Web design page: client logos in the template's "brand-box-2" row, which was
+   sized for 28px wordmarks. Our logos are 2:1 tiles, so give them room. */
+.ja-brand-row .brand-box-2 {
+  height: 70px;
+  line-height: 70px;
+}
+
+.ja-brand-row .brand-box-2 .brand-img-1 img {
+  max-height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Web design page: the template's award list, reused for the engagement models.
+   Labels differ in length, so fix their width to keep the summaries aligned. */
+@media (min-width: 992px) {
+  .ja-engagement-list .list-item .text-left-items {
+    gap: 140px;
+  }
+
+  .ja-engagement-list .list-item .text-left-items .text {
+    flex: 0 0 150px;
+  }
+}
+
+/* FAQ page: real questions run longer than the template's one-liners. */
+.faqs-section .accordion-box .block .acc-btn {
+  padding-right: 50px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.faqs-section .accordion-box .block .acc-btn .icon {
+  top: -5px;
+}
+
+/* Inner-page banner sits on a work visual, so the overlay is heavier. */
+.page-title:before {
+  background: linear-gradient(179deg, rgba(15, 10, 25, 0.86) 15%, rgba(66, 32, 111, 0.8) 100%);
+}

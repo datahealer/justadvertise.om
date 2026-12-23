@@ -8,7 +8,7 @@ import { ROUTES } from '@/lib/routes';
 export default function PageBanner({
   title,
   current,
-  background = '/images/background/page-title.jpg',
+  background = '/images/work/social-media-1800x763.jpg',
 }: {
   title: string;
   current: string;
